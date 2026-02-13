@@ -87,6 +87,8 @@ export const GalaxyWeekModal = ({ isOpen, onClose }: GalaxyWeekModalProps) => {
     if (!api) return;
 
     const engine = api.internalEngine();
+    if (!engine) return;
+
     const scrollSnaps = api.scrollSnapList();
     const scrollBodySize = engine.scrollBody.size;
 
