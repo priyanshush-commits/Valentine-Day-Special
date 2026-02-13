@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 
 interface SurpriseModalProps {
@@ -51,6 +51,9 @@ export const SurpriseModal = ({ isOpen, onClose }: SurpriseModalProps) => {
         )}
         onInteractOutside={(e) => e.preventDefault()}
       >
+        <DialogHeader className="sr-only">
+          <DialogTitle>Surprise</DialogTitle>
+        </DialogHeader>
         <div className="absolute inset-0 overflow-hidden">
           {confetti.map(c => <ConfettiPiece key={c.id} style={c.style} />)}
         </div>

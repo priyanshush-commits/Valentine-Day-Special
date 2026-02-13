@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import * as Tone from "tone";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Music, VolumeX } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -107,6 +107,9 @@ export const LoveLetterModal = ({ isOpen, onClose }: LoveLetterModalProps) => {
   return (
     <Dialog open={isOpen} onOpenChange={handleOpenChange}>
       <DialogContent className="glassmorphism max-w-2xl w-full p-0 border-none overflow-hidden">
+        <DialogHeader className="sr-only">
+          <DialogTitle>Love Letter</DialogTitle>
+        </DialogHeader>
         <div className="w-full aspect-[4/3] flex items-center justify-center p-8">
           <div className={cn("relative w-[300px] h-[200px] transition-transform duration-1000", isEnvelopeOpen && "scale-125")}>
             <div className="absolute w-full h-full bg-secondary rounded-lg shadow-lg"></div>
