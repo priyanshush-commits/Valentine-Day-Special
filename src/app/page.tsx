@@ -79,31 +79,31 @@ export default function Home() {
           </h1>
           <TypingSubtitle />
 
-          <div className="mt-12 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 md:gap-6 max-w-4xl mx-auto fade-in" style={{ animationDelay: '1.5s' }}>
+          <div className="mt-12 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 md:gap-6 max-w-5xl mx-auto fade-in justify-items-center" style={{ animationDelay: '1.5s' }}>
             <ThemeMenu>
               <GlowingButton aria-label="Change Theme">
-                <Palette className="w-5 h-5 sm:w-6 sm:h-6" />
+                <Palette className="w-6 h-6 sm:w-8 sm:h-8" />
                 <span className="hidden md:inline">Theme</span>
               </GlowingButton>
             </ThemeMenu>
 
             <GlowingButton onClick={() => setActiveModal("week")} aria-label="Open Galaxy Week">
-              <Sparkles className="w-5 h-5 sm:w-6 sm:h-6" />
+              <Sparkles className="w-6 h-6 sm:w-8 sm:h-8" />
               <span className="hidden md:inline">Galaxy Week</span>
             </GlowingButton>
 
             <GlowingButton onClick={() => setActiveModal("letter")} aria-label="Open Cosmic Letter">
-              <Quote className="w-5 h-5 sm:w-6 sm:h-6" />
+              <Quote className="w-6 h-6 sm:w-8 sm:h-8" />
               <span className="hidden md:inline">Cosmic Letter</span>
             </GlowingButton>
 
             <GlowingButton onClick={() => setActiveModal("constellation")} aria-label="Open Constellation Love">
-              <HeartHandshake className="w-5 h-5 sm:w-6 sm:h-6" />
+              <HeartHandshake className="w-6 h-6 sm:w-8 sm:h-8" />
               <span className="hidden md:inline">Constellation</span>
             </GlowingButton>
 
             <GlowingButton onClick={() => setActiveModal("supernova")} aria-label="Open Supernova Surprise" className="col-span-2 sm:col-span-1">
-              <Rocket className="w-5 h-5 sm:w-6 sm:h-6" />
+              <Rocket className="w-6 h-6 sm:w-8 sm:h-8" />
               <span className="hidden md:inline">Supernova</span>
             </GlowingButton>
           </div>

@@ -98,7 +98,7 @@ export const GalaxyWeekModal = ({ isOpen, onClose }: GalaxyWeekModalProps) => {
           </DialogHeader>
           <p className="mt-2 text-foreground h-10">{dayData.message}</p>
           <div className="flex justify-between items-center mt-4">
-            <Button variant="ghost" size="icon" onClick={() => handleNav('prev')}>
+            <Button variant="ghost" size="icon" onClick={() => handleNav('prev')} className="rounded-full">
               <ChevronLeft />
             </Button>
             <div className="flex gap-1.5">
@@ -106,7 +106,7 @@ export const GalaxyWeekModal = ({ isOpen, onClose }: GalaxyWeekModalProps) => {
                     <button key={index} onClick={() => setCurrentDay(index)} className={cn("w-2 h-2 rounded-full bg-foreground/50 transition-all", { "bg-foreground w-4 ring-2 ring-primary": currentDay === index })}></button>
                 ))}
             </div>
-            <Button variant="ghost" size="icon" onClick={() => handleNav('next')}>
+            <Button variant="ghost" size="icon" onClick={() => handleNav('next')} className="rounded-full">
               <ChevronRight />
             </Button>
           </div>

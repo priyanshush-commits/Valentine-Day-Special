@@ -102,8 +102,8 @@ export const CosmicLoveLetterModal = ({ isOpen, onClose }: CosmicLoveLetterModal
   return (
     <Dialog open={isOpen} onOpenChange={handleOpenChange}>
       <DialogContent className="glassmorphism max-w-2xl w-full p-8 border-none overflow-hidden aspect-video flex items-center justify-center">
-        <DialogHeader className="sr-only">
-          <DialogTitle>Cosmic Love Letter</DialogTitle>
+        <DialogHeader>
+          <DialogTitle className="sr-only">Cosmic Love Letter</DialogTitle>
         </DialogHeader>
         <div className="relative w-full h-full flex items-center justify-center">
           <div
@@ -131,7 +131,7 @@ export const CosmicLoveLetterModal = ({ isOpen, onClose }: CosmicLoveLetterModal
           <Button
             variant="ghost"
             size="icon"
-            className="absolute top-0 right-0 z-20 text-primary hover:text-primary-foreground hover:bg-primary/80"
+            className="absolute top-0 right-0 z-20 text-primary hover:text-primary-foreground hover:bg-primary/80 rounded-full"
             onClick={handleMusicToggle}
           >
             {isMusicPlaying ? <VolumeX /> : <Music />}
