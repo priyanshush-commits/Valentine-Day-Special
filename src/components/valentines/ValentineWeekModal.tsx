@@ -74,55 +74,10 @@ interface GalaxyWeekModalProps {
   onClose: () => void;
 }
 
-const numberWithinRange = (number: number, min: number, max: number): number =>
-  Math.min(Math.max(number, min), max);
-
 export const GalaxyWeekModal = ({ isOpen, onClose }: GalaxyWeekModalProps) => {
   const [api, setApi] = useState<CarouselApi>();
   const [current, setCurrent] = useState(0);
   const [dayData, setDayData] = useState(valentineDays[0]);
-  const [tweenValues, setTweenValues] = useState<number[]>([]);
-
-  const onScroll = useCallback(() => {
-    if (!api) return;
-
-    const engine = api.internalEngine();
-    if (!engine) return;
-
-    const scrollSnaps = api.scrollSnapList();
-    const scrollBodySize = engine.scrollBody.size;
-
-    const tweenFactors = scrollSnaps.map((scrollSnap) => {
-      let diffToTarget = scrollSnap - engine.location.get();
-      const isLooping = engine.options.loop;
-
-      if (isLooping) {
-        engine.slideLooper.loopPoints.forEach((loopItem) => {
-          const target = loopItem.target();
-          if (scrollSnap === loopItem.snap && target !== 0) {
-            const sign = Math.sign(target);
-            if (sign === -1) {
-              diffToTarget =
-                scrollSnap - (engine.location.get() - scrollBodySize);
-            }
-            if (sign === 1) {
-              diffToTarget =
-                scrollSnap - (engine.location.get() + scrollBodySize);
-            }
-          }
-        });
-      }
-
-      if (scrollBodySize === 0) {
-        return diffToTarget === 0 ? 1 : 0;
-      }
-      
-      const tweenValue =
-        1 - Math.abs(diffToTarget / (scrollBodySize / 2));
-      return numberWithinRange(tweenValue, 0, 1);
-    });
-    setTweenValues(tweenFactors);
-  }, [api]);
 
   useEffect(() => {
     if (!api) return;
@@ -131,26 +86,20 @@ export const GalaxyWeekModal = ({ isOpen, onClose }: GalaxyWeekModalProps) => {
       api.scrollTo(0, true);
     }
 
-    onScroll();
     setCurrent(api.selectedScrollSnap());
     setDayData(valentineDays[api.selectedScrollSnap()]);
 
     const onSelect = () => {
       setCurrent(api.selectedScrollSnap());
       setDayData(valentineDays[api.selectedScrollSnap()]);
-      onScroll();
     };
 
     api.on("select", onSelect);
-    api.on("scroll", onScroll);
-    api.on("resize", onScroll);
 
     return () => {
       api.off("select", onSelect);
-      api.off("scroll", onScroll);
-      api.off("resize", onScroll);
     };
-  }, [api, isOpen, onScroll]);
+  }, [api, isOpen]);
 
   const scrollPrev = useCallback(() => api?.scrollPrev(), [api]);
   const scrollNext = useCallback(() => api?.scrollNext(), [api]);
@@ -176,13 +125,6 @@ export const GalaxyWeekModal = ({ isOpen, onClose }: GalaxyWeekModalProps) => {
               <CarouselItem
                 key={index}
                 className="pl-4 basis-full"
-                style={{
-                  ...(tweenValues.length && {
-                    opacity: tweenValues[index],
-                    transform: `scale(${tweenValues[index] * 0.15 + 0.85})`,
-                    filter: `blur(${(1 - tweenValues[index]) * 4}px)`,
-                  }),
-                }}
               >
                 <div className="relative w-full aspect-square overflow-hidden flex items-center justify-center p-8">
                   <p className="font-alegreya text-xl text-center text-foreground text-glow leading-relaxed">
