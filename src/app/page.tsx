@@ -13,6 +13,7 @@ import { SupernovaModal } from "@/components/valentines/SurpriseModal";
 import { ThemeMenu } from "@/components/valentines/ThemeMenu";
 import { TimeCapsuleModal } from "@/components/valentines/TimeCapsuleModal";
 import { ILoveYouModal } from "@/components/valentines/ILoveYouModal";
+import { ValentineWeek } from "@/components/valentines/ValentineWeek";
 
 type ModalType = "letter" | "supernova" | "time-capsule" | "love" | null;
 
@@ -107,6 +108,7 @@ export default function Home() {
               <span className="hidden md:inline">Supernova</span>
             </GlowingButton>
           </div>
+          <ValentineWeek />
         </div>
       </main>
 

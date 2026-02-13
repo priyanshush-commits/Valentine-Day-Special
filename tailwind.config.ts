@@ -13,6 +13,7 @@ export default {
         body: ['Belleza', 'sans-serif'],
         headline: ['Belleza', 'sans-serif'],
         alegreya: ['Alegreya', 'serif'],
+        'great-vibes': ['"Great Vibes"', 'cursive'],
         code: ['monospace'],
       },
       colors: {

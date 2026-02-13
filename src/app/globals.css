@@ -199,6 +199,48 @@
     animation: shooting-star-anim 15s linear infinite;
     z-index: 2;
   }
+  .valentines-glow-button {
+    background-image: linear-gradient(to right, #ff4e9b 0%, #ff85c1 100%);
+    box-shadow: 0 4px 15px 0 rgba(255, 78, 155, 0.5);
+  }
+
+  .valentines-glow-button:hover {
+    transform: scale(1.05);
+  }
+
+  .floating-hearts-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  
+  .floating-heart {
+    position: absolute;
+    color: #ff4e9b;
+    font-size: 20px;
+    animation: float-heart-anim 1s ease-out forwards;
+  }
+  
+  .orbit-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: orbit-fade-in 1s ease-out;
+  }
+
+  .orbit-path {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px dashed hsla(var(--primary-hsl) / 0.3);
+    animation: orbit-rotate 30s linear infinite;
+  }
 }
 
 /* New Galaxy Background styles */
@@ -487,6 +529,34 @@
     opacity: 0;
   }
 }
+
+@keyframes orbit-fade-in {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes orbit-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes float-heart-anim {
+  to {
+    transform: translateY(-100px);
+    opacity: 0;
+  }
+}
+
 
 @media (max-width: 768px) {
   #moon {
