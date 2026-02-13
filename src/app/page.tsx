@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Sparkles, Quote, Rocket, Palette, Clock } from "lucide-react";
+import { Sparkles, Quote, Rocket, Palette, Clock, Heart } from "lucide-react";
 
 import { LoadingScreen } from "@/components/valentines/LoadingScreen";
 import { CosmicObjects } from "@/components/valentines/FloatingHearts";
@@ -13,8 +13,9 @@ import { CosmicLoveLetterModal } from "@/components/valentines/LoveLetterModal";
 import { SupernovaModal } from "@/components/valentines/SurpriseModal";
 import { ThemeMenu } from "@/components/valentines/ThemeMenu";
 import { TimeCapsuleModal } from "@/components/valentines/TimeCapsuleModal";
+import { ILoveYouModal } from "@/components/valentines/ILoveYouModal";
 
-type ModalType = "week" | "letter" | "supernova" | "time-capsule" | null;
+type ModalType = "week" | "letter" | "supernova" | "time-capsule" | "love" | null;
 
 export default function Home() {
   const [loading, setLoading] = useState(true);
@@ -101,6 +102,11 @@ export default function Home() {
               <Clock className="w-6 h-6 sm:w-8 sm:h-8" />
               <span className="hidden md:inline">Time Capsule</span>
             </GlowingButton>
+            
+            <GlowingButton onClick={() => setActiveModal("love")} aria-label="Say I Love You">
+              <Heart className="w-6 h-6 sm:w-8 sm:h-8" />
+              <span className="hidden md:inline">I Love You</span>
+            </GlowingButton>
 
             <GlowingButton onClick={() => setActiveModal("supernova")} aria-label="Open Supernova Surprise">
               <Rocket className="w-6 h-6 sm:w-8 sm:h-8" />
@@ -114,6 +120,7 @@ export default function Home() {
       <CosmicLoveLetterModal isOpen={activeModal === "letter"} onClose={() => setActiveModal(null)} />
       <SupernovaModal isOpen={activeModal === "supernova"} onClose={() => setActiveModal(null)} />
       <TimeCapsuleModal isOpen={activeModal === "time-capsule"} onClose={() => setActiveModal(null)} />
+      <ILoveYouModal isOpen={activeModal === "love"} onClose={() => setActiveModal(null)} />
     </>
   );
 }
