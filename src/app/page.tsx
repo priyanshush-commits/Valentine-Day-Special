@@ -1,21 +1,20 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Sparkles, Quote, Rocket, Palette, Clock, Heart } from "lucide-react";
+import { Quote, Rocket, Palette, Clock, Heart } from "lucide-react";
 
 import { LoadingScreen } from "@/components/valentines/LoadingScreen";
 import { CosmicObjects } from "@/components/valentines/FloatingHearts";
 import { CursorTrail } from "@/components/valentines/CursorTrail";
 import { TypingSubtitle } from "@/components/valentines/TypingSubtitle";
 import { GlowingButton } from "@/components/valentines/GlowingButton";
-import { GalaxyWeekModal } from "@/components/valentines/ValentineWeekModal";
 import { CosmicLoveLetterModal } from "@/components/valentines/LoveLetterModal";
 import { SupernovaModal } from "@/components/valentines/SurpriseModal";
 import { ThemeMenu } from "@/components/valentines/ThemeMenu";
 import { TimeCapsuleModal } from "@/components/valentines/TimeCapsuleModal";
 import { ILoveYouModal } from "@/components/valentines/ILoveYouModal";
 
-type ModalType = "week" | "letter" | "supernova" | "time-capsule" | "love" | null;
+type ModalType = "letter" | "supernova" | "time-capsule" | "love" | null;
 
 export default function Home() {
   const [loading, setLoading] = useState(true);
@@ -88,11 +87,6 @@ export default function Home() {
               </GlowingButton>
             </ThemeMenu>
 
-            <GlowingButton onClick={() => setActiveModal("week")} aria-label="Open Galaxy Week">
-              <Sparkles className="w-6 h-6 sm:w-8 sm:h-8" />
-              <span className="hidden md:inline">Galaxy Week</span>
-            </GlowingButton>
-
             <GlowingButton onClick={() => setActiveModal("letter")} aria-label="Open Cosmic Letter">
               <Quote className="w-6 h-6 sm:w-8 sm:h-8" />
               <span className="hidden md:inline">Cosmic Letter</span>
@@ -116,7 +110,6 @@ export default function Home() {
         </div>
       </main>
 
-      <GalaxyWeekModal isOpen={activeModal === "week"} onClose={() => setActiveModal(null)} />
       <CosmicLoveLetterModal isOpen={activeModal === "letter"} onClose={() => setActiveModal(null)} />
       <SupernovaModal isOpen={activeModal === "supernova"} onClose={() => setActiveModal(null)} />
       <TimeCapsuleModal isOpen={activeModal === "time-capsule"} onClose={() => setActiveModal(null)} />
