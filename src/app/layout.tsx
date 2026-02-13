@@ -28,6 +28,12 @@ export default function RootLayout({
         />
       </head>
       <body className="font-body antialiased">
+        <div id="galaxy-container">
+          <div id="nebula"></div>
+        </div>
+        <div id="stars-small"></div>
+        <div id="stars-medium"></div>
+        <div id="stars-large"></div>
         <ThemeProvider>
           {children}
           <Toaster />

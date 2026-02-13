@@ -147,7 +147,8 @@
     min-height: 100vh;
   }
 
-  body::before {
+  .soft-pink-romance body::before,
+  .dark-love-night body::before {
     content: '';
     position: fixed;
     top: 0;
@@ -158,7 +159,7 @@
                 linear-gradient(135deg, var(--gradient-start), var(--gradient-mid), var(--gradient-end));
     background-size: 100% 100%, 300% 300%;
     animation: gradient-animation 25s ease infinite;
-    z-index: -2;
+    z-index: 1;
     transition: background 0.5s ease;
   }
 
@@ -196,14 +197,106 @@
     border-radius: 999px;
     filter: drop-shadow(0 0 6px rgba(224, 204, 255, 0.5));
     animation: shooting-star-anim 15s linear infinite;
-    z-index: -1;
+    z-index: 2;
   }
 }
+
+/* New Galaxy Background styles */
+#galaxy-container,
+#stars-small,
+#stars-medium,
+#stars-large {
+  display: none;
+}
+
+.galaxy-dream #galaxy-container,
+.galaxy-dream #stars-small,
+.galaxy-dream #stars-medium,
+.galaxy-dream #stars-large {
+  display: block;
+}
+
+#galaxy-container {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background-color: hsl(var(--background-hsl));
+  overflow: hidden;
+}
+
+#nebula {
+  width: 200vw;
+  height: 200vh;
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  background-image:
+    radial-gradient(ellipse at 20% 80%, hsla(var(--primary-hsl) / 0.15), transparent 40%),
+    radial-gradient(ellipse at 80% 30%, hsla(var(--accent-hsl) / 0.15), transparent 40%),
+    radial-gradient(ellipse at 50% 50%, hsla(240, 50%, 30%, 0.1), transparent 60%);
+  animation: nebula-drift 80s alternate infinite ease-in-out;
+}
+
+#stars-small, #stars-medium, #stars-large {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  background-repeat: repeat;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+#stars-small {
+  background-image: 
+    radial-gradient(1px 1px at 25px 25px, white, transparent),
+    radial-gradient(1px 1px at 125px 75px, white, transparent),
+    radial-gradient(0.5px 0.5px at 75px 150px, white, transparent),
+    radial-gradient(0.5px 0.5px at 175px 125px, white, transparent);
+  background-size: 200px 200px;
+  animation-name: move-stars, twinkle-stars;
+  animation-duration: 200s, 5s;
+}
+
+#stars-medium {
+  background-image: 
+    radial-gradient(1.5px 1.5px at 50px 100px, white, transparent),
+    radial-gradient(1.5px 1.5px at 250px 300px, white, transparent),
+    radial-gradient(1px 1px at 450px 200px, white, transparent);
+  background-size: 500px 500px;
+  animation-name: move-stars;
+  animation-duration: 150s;
+}
+
+#stars-large {
+  background-image: 
+    radial-gradient(2px 2px at 100px 200px, white, transparent),
+    radial-gradient(2.5px 2.5px at 400px 500px, white, transparent);
+  background-size: 800px 800px;
+  animation-name: move-stars, twinkle-stars;
+  animation-duration: 100s, 9s;
+  animation-delay: 0s, 4s;
+}
+
 
 @keyframes gradient-animation {
   0% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
   100% { background-position: 0% 50%; }
+}
+
+@keyframes move-stars {
+  from { transform: translateY(0px); }
+  to { transform: translateY(-2000px); }
+}
+
+@keyframes twinkle-stars {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+@keyframes nebula-drift {
+  from { transform: rotate(0deg) scale(1.2); }
+  to { transform: rotate(360deg) scale(1.8); }
 }
 
 @keyframes heartbeat {
