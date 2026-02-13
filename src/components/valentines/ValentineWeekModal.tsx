@@ -100,18 +100,18 @@ export const GalaxyWeekModal = ({ isOpen, onClose }: GalaxyWeekModalProps) => {
             const sign = Math.sign(target);
             if (sign === -1) {
               diffToTarget =
-                scrollSnap - (engine.location.get() - engine.scrollBody.width());
+                scrollSnap - (engine.location.get() - engine.scrollBody.size);
             }
             if (sign === 1) {
               diffToTarget =
-                scrollSnap - (engine.location.get() + engine.scrollBody.width());
+                scrollSnap - (engine.location.get() + engine.scrollBody.size);
             }
           }
         });
       }
 
       const tweenValue =
-        1 - Math.abs(diffToTarget / (engine.scrollBody.width() / 2));
+        1 - Math.abs(diffToTarget / (engine.scrollBody.size / 2));
       return numberWithinRange(tweenValue, 0, 1);
     });
     setTweenValues(tweenFactors);
