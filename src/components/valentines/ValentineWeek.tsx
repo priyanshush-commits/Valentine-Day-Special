@@ -69,6 +69,14 @@ const LoveLetterModal = ({
              <div className="absolute inset-0 pointer-events-none">
              </div>
         </div>
+        <Button
+            variant="ghost"
+            size="icon"
+            onClick={onClose}
+            className="absolute top-2 right-2 text-primary bg-background/50 hover:text-primary-foreground hover:bg-primary/80 rounded-full z-50"
+        >
+            <X />
+        </Button>
       </DialogContent>
     </Dialog>
   );
@@ -259,7 +267,7 @@ export const ValentineWeek = () => {
                 variant="ghost"
                 size="icon"
                 onClick={() => setWeekOpen(false)}
-                className="absolute top-4 right-4 text-primary bg-background/50 hover:text-primary-foreground hover:bg-primary/80 rounded-full z-50"
+                className="absolute top-12 right-4 md:top-4 text-primary bg-background/50 hover:text-primary-foreground hover:bg-primary/80 rounded-full z-50"
               >
                 <X />
               </Button>
