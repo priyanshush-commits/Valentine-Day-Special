@@ -33,7 +33,7 @@ export function CursorTrail() {
   }, []);
 
   return (
-    <div className="fixed top-0 left-0 w-full h-full z-50 pointer-events-none">
+    <div className="fixed top-0 left-0 w-full h-full z-2 pointer-events-none">
       {points.map((point, index) => (
         <Particle key={index} x={point.x} y={point.y} opacity={(index + 1) / points.length} />
       ))}

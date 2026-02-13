@@ -41,7 +41,7 @@ export const CosmicObjects = () => {
   }, [theme]);
 
   return (
-    <div className="fixed top-0 left-0 w-full h-full overflow-hidden z-0 pointer-events-none">
+    <div className="fixed top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-1">
       {objects.map(obj => (
         <div
           key={obj.id}

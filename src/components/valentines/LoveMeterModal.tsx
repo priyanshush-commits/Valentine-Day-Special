@@ -51,8 +51,8 @@ export const ConstellationModal = ({ isOpen, onClose }: ConstellationModalProps)
     <Dialog open={isOpen} onOpenChange={handleOpenChange}>
       <DialogContent className="glassmorphism max-w-lg aspect-square">
         <DialogHeader>
-          <DialogTitle className="text-2xl text-center text-primary font-headline">Constellation of Love</DialogTitle>
-          <DialogDescription className="text-center">Connecting our stars...</DialogDescription>
+          <DialogTitle className="text-2xl text-center text-primary font-headline text-glow">Constellation of Love</DialogTitle>
+          <DialogDescription className="text-center text-foreground/80">Connecting our stars...</DialogDescription>
         </DialogHeader>
         <div className="relative w-full h-full flex items-center justify-center">
           <svg width="100%" height="100%" viewBox="0 0 100 100" className="absolute inset-0">
@@ -85,7 +85,7 @@ export const ConstellationModal = ({ isOpen, onClose }: ConstellationModalProps)
               />
             ))}
           </svg>
-           <p className={cn("text-lg text-center h-12 transition-opacity duration-500 text-primary-foreground", animationStep > stars.length + lines.length ? "opacity-100" : "opacity-0")}>
+           <p className={cn("text-lg text-center h-12 transition-opacity duration-500 text-foreground text-glow", animationStep > stars.length + lines.length ? "opacity-100" : "opacity-0")}>
             Our hearts align.
           </p>
         </div>

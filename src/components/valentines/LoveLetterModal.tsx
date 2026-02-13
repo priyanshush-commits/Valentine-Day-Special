@@ -36,18 +36,20 @@ export const CosmicLoveLetterModal = ({ isOpen, onClose }: CosmicLoveLetterModal
   const melodyRef = useRef<Tone.Sequence | null>(null);
 
   useEffect(() => {
-    synthRef.current = new Tone.Synth({
-      oscillator: { type: "fmsine" },
-      envelope: { attack: 0.1, decay: 0.2, sustain: 0.5, release: 0.8 },
-    }).toDestination();
-    synthRef.current.volume.value = -12;
+    if (typeof window !== 'undefined') {
+      synthRef.current = new Tone.Synth({
+        oscillator: { type: "fmsine" },
+        envelope: { attack: 0.1, decay: 0.2, sustain: 0.5, release: 0.8 },
+      }).toDestination();
+      synthRef.current.volume.value = -12;
 
-    const melody = new Tone.Sequence((time, note) => {
-      synthRef.current?.triggerAttackRelease(note, "8n", time);
-    }, ["C4", ["E4", "G4"], "C5", ["E5", "G4"], "A4", "G4", "E4", "D4"]).start(0);
-    melody.loop = true;
-    melody.interval = "4n";
-    melodyRef.current = melody;
+      const melody = new Tone.Sequence((time, note) => {
+        synthRef.current?.triggerAttackRelease(note, "8n", time);
+      }, ["C4", ["E4", "G4"], "C5", ["E5", "G4"], "A4", "G4", "E4", "D4"]).start(0);
+      melody.loop = true;
+      melody.interval = "4n";
+      melodyRef.current = melody;
+    }
     
     return () => {
       if (Tone.Transport.state === 'started') Tone.Transport.stop();
@@ -124,7 +126,7 @@ export const CosmicLoveLetterModal = ({ isOpen, onClose }: CosmicLoveLetterModal
                   animation: 'scanlines 0.5s linear infinite',
                 }}
               />
-            <p className="text-primary-foreground/90">{displayedText}</p>
+            <p className="text-foreground relative z-10 text-glow">{displayedText}</p>
           </div>
           <Button
             variant="ghost"

@@ -25,12 +25,12 @@ export const TypingSubtitle = () => {
 
   return (
     <p
-      className="mt-4 text-lg sm:text-xl md:text-2xl text-foreground/80 font-headline h-8"
+      className="mt-4 text-lg sm:text-xl md:text-2xl text-foreground font-headline h-8"
       style={{ animationDelay: '1.2s' }}
     >
       {displayedText}
       <span
-        className={`inline-block w-1 h-6 bg-foreground/80 ml-1 transition-opacity duration-500 ${
+        className={`inline-block w-1 h-6 bg-foreground ml-1 transition-opacity duration-500 ${
           isTyping ? "animate-pulse" : "opacity-0"
         }`}
       ></span>

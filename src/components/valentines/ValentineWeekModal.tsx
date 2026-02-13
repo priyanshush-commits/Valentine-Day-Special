@@ -71,7 +71,7 @@ export const GalaxyWeekModal = ({ isOpen, onClose }: GalaxyWeekModalProps) => {
                 )}
               >
                 {img && (
-                  <div className="w-full h-full rounded-full overflow-hidden">
+                  <div className="w-full h-full">
                     <Image
                       src={img.imageUrl}
                       alt={day.day}
@@ -84,26 +84,26 @@ export const GalaxyWeekModal = ({ isOpen, onClose }: GalaxyWeekModalProps) => {
                     />
                   </div>
                 )}
-                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent" />
-                 <div className="absolute inset-0 rounded-full ring-4 ring-primary/30 ring-inset animate-pulse" />
+                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                 <div className="absolute inset-0 ring-4 ring-primary/30 ring-inset animate-pulse" />
               </div>
             );
           })}
         </div>
         <div className="p-6 pt-4 text-center -mt-20 relative z-20">
           <DialogHeader>
-            <DialogTitle className="text-3xl text-primary-foreground font-headline flex items-center justify-center gap-2 text-glow">
+            <DialogTitle className="text-3xl text-foreground font-headline flex items-center justify-center gap-2 text-glow">
               {dayData.emoji} {dayData.day}
             </DialogTitle>
           </DialogHeader>
-          <p className="mt-2 text-primary-foreground/90 h-10">{dayData.message}</p>
+          <p className="mt-2 text-foreground h-10">{dayData.message}</p>
           <div className="flex justify-between items-center mt-4">
             <Button variant="ghost" size="icon" onClick={() => handleNav('prev')}>
               <ChevronLeft />
             </Button>
             <div className="flex gap-1.5">
                 {valentineDays.map((_, index) => (
-                    <button key={index} onClick={() => setCurrentDay(index)} className={cn("w-2 h-2 rounded-full bg-primary-foreground/50 transition-all", { "bg-primary-foreground w-4 ring-2 ring-primary": currentDay === index })}></button>
+                    <button key={index} onClick={() => setCurrentDay(index)} className={cn("w-2 h-2 rounded-full bg-foreground/50 transition-all", { "bg-foreground w-4 ring-2 ring-primary": currentDay === index })}></button>
                 ))}
             </div>
             <Button variant="ghost" size="icon" onClick={() => handleNav('next')}>

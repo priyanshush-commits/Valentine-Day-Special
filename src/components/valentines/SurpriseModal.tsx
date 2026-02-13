@@ -62,11 +62,10 @@ export const SupernovaModal = ({ isOpen, onClose }: SupernovaModalProps) => {
         <div className="relative text-center">
             <h2 
               className={cn(
-                "text-5xl md:text-8xl font-bold text-primary-foreground font-headline transition-opacity duration-500",
+                "text-5xl md:text-8xl font-bold text-foreground font-headline transition-opacity duration-500 text-glow",
                 isExploding ? "opacity-100" : "opacity-0"
               )}
               style={{ 
-                textShadow: "0 0 20px hsl(var(--primary-hsl)), 0 0 50px hsl(var(--primary-hsl))",
                 transitionDelay: isExploding ? '500ms' : '0ms'
               }}
             >

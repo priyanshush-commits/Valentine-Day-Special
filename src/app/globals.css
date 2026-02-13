@@ -154,7 +154,7 @@
     left: 0;
     width: 100vw;
     height: 100vh;
-    background: radial-gradient(ellipse at bottom, hsl(var(--background)) 20%, transparent 70%),
+    background: radial-gradient(ellipse at bottom, hsl(var(--background)) 0%, transparent 80%),
                 linear-gradient(135deg, var(--gradient-start), var(--gradient-mid), var(--gradient-end));
     background-size: 100% 100%, 300% 300%;
     animation: gradient-animation 25s ease infinite;
@@ -163,11 +163,11 @@
   }
 
   .glassmorphism {
-    background: hsla(var(--card-hsl) / 0.5);
+    background: hsla(var(--card-hsl) / 0.8);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    border: 1px solid hsla(var(--border-hsl) / 0.2);
-    box-shadow: 0 8px 32px 0 hsla(var(--primary-hsl) / 0.1);
+    border: 1px solid hsla(var(--border-hsl) / 0.3);
+    box-shadow: 0 8px 32px 0 hsla(var(--primary-hsl) / 0.2);
   }
 }
 
@@ -185,7 +185,7 @@
     animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
   }
   .text-glow {
-    text-shadow: 0 0 8px hsl(var(--primary-hsl)), 0 0 20px hsla(var(--primary-hsl) / 0.7), 0 0 40px hsla(var(--primary-hsl) / 0.5);
+    text-shadow: 0 0 5px hsla(var(--primary-hsl)/0.8), 0 0 10px hsla(var(--primary-hsl)/0.6), 0 0 20px hsla(var(--primary-hsl)/0.4), 0 0 40px hsla(var(--primary-hsl)/0.2);
   }
   .shooting-star {
     position: fixed;
