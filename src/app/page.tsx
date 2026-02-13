@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Sparkles, Quote, HeartHandshake, Rocket, Palette } from "lucide-react";
+import { Sparkles, Quote, Rocket, Palette } from "lucide-react";
 
 import { LoadingScreen } from "@/components/valentines/LoadingScreen";
 import { CosmicObjects } from "@/components/valentines/FloatingHearts";
@@ -10,11 +10,10 @@ import { TypingSubtitle } from "@/components/valentines/TypingSubtitle";
 import { GlowingButton } from "@/components/valentines/GlowingButton";
 import { GalaxyWeekModal } from "@/components/valentines/ValentineWeekModal";
 import { CosmicLoveLetterModal } from "@/components/valentines/LoveLetterModal";
-import { ConstellationModal } from "@/components/valentines/LoveMeterModal";
 import { SupernovaModal } from "@/components/valentines/SurpriseModal";
 import { ThemeMenu } from "@/components/valentines/ThemeMenu";
 
-type ModalType = "week" | "letter" | "constellation" | "supernova" | null;
+type ModalType = "week" | "letter" | "supernova" | null;
 
 export default function Home() {
   const [loading, setLoading] = useState(true);
@@ -79,7 +78,7 @@ export default function Home() {
           </h1>
           <TypingSubtitle />
 
-          <div className="mt-12 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 md:gap-6 max-w-5xl mx-auto fade-in justify-items-center" style={{ animationDelay: '1.5s' }}>
+          <div className="mt-12 grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 max-w-4xl mx-auto fade-in justify-items-center" style={{ animationDelay: '1.5s' }}>
             <ThemeMenu>
               <GlowingButton aria-label="Change Theme">
                 <Palette className="w-6 h-6 sm:w-8 sm:h-8" />
@@ -97,12 +96,7 @@ export default function Home() {
               <span className="hidden md:inline">Cosmic Letter</span>
             </GlowingButton>
 
-            <GlowingButton onClick={() => setActiveModal("constellation")} aria-label="Open Constellation Love">
-              <HeartHandshake className="w-6 h-6 sm:w-8 sm:h-8" />
-              <span className="hidden md:inline">Constellation</span>
-            </GlowingButton>
-
-            <GlowingButton onClick={() => setActiveModal("supernova")} aria-label="Open Supernova Surprise" className="col-span-2 sm:col-span-1">
+            <GlowingButton onClick={() => setActiveModal("supernova")} aria-label="Open Supernova Surprise">
               <Rocket className="w-6 h-6 sm:w-8 sm:h-8" />
               <span className="hidden md:inline">Supernova</span>
             </GlowingButton>
@@ -112,7 +106,6 @@ export default function Home() {
 
       <GalaxyWeekModal isOpen={activeModal === "week"} onClose={() => setActiveModal(null)} />
       <CosmicLoveLetterModal isOpen={activeModal === "letter"} onClose={() => setActiveModal(null)} />
-      <ConstellationModal isOpen={activeModal === "constellation"} onClose={() => setActiveModal(null)} />
       <SupernovaModal isOpen={activeModal === "supernova"} onClose={() => setActiveModal(null)} />
     </>
   );
