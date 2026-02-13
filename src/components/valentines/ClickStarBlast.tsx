@@ -18,17 +18,15 @@ const createParticleStyle = (): React.CSSProperties => {
   const radius = Math.random() * 100 + 50;
   const duration = Math.random() * 800 + 400; // 0.4s to 1.2s
   const delay = Math.random() * 100;
-  const size = Math.random() * 8 + 4;
+  const size = Math.random() * 16 + 8; // Adjusted for emoji size
   const finalX = Math.cos(angle) * radius;
   const finalY = Math.sin(angle) * radius;
 
   return {
     position: 'absolute',
-    width: `${size}px`,
-    height: `${size}px`,
-    background: 'hsl(var(--primary))',
-    borderRadius: '50%',
-    boxShadow: '0 0 8px hsl(var(--primary-hsl)), 0 0 15px hsl(var(--primary-hsl))',
+    fontSize: `${size}px`,
+    color: 'hsl(var(--primary))',
+    textShadow: '0 0 8px hsl(var(--primary-hsl)), 0 0 15px hsl(var(--primary-hsl))',
     willChange: 'transform, opacity',
     transition: `transform ${duration}ms cubic-bezier(0.1, 1, 0.7, 1) ${delay}ms, opacity ${duration}ms ease-out ${delay}ms`,
     transform: 'scale(0.5)',
@@ -79,7 +77,9 @@ const BlastEffect = ({ x, y, onComplete }: { x: number; y: number; onComplete: (
   return (
     <div style={{ position: 'fixed', top: y, left: x, zIndex: 9999 }}>
       {particles.map(({ id, style }) => (
-        <div key={id} style={style} />
+        <div key={id} style={style}>
+          ✨
+        </div>
       ))}
     </div>
   );
@@ -90,7 +90,7 @@ export const ClickStarBlast = () => {
     const blastIdCounter = useRef(0);
 
     const handleBlast = useCallback((e: MouseEvent) => {
-        if ((e.target as HTMLElement).closest('button')) {
+        if ((e.target as HTMLElement).closest('button, a')) {
             return;
         }
 
