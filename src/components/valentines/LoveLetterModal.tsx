@@ -11,6 +11,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Music, VolumeX } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 const loveLetterText = `To My Universe,
 
@@ -108,7 +109,7 @@ export const CosmicLoveLetterModal = ({ isOpen, onClose }: CosmicLoveLetterModal
         <div className="relative w-full h-full flex items-center justify-center">
           <div
             className={cn(
-              "relative w-full h-full p-6 font-alegreya text-lg whitespace-pre-wrap transition-opacity duration-1000",
+              "relative w-full h-full font-alegreya text-lg transition-opacity duration-1000",
               "border-2 border-primary/50 rounded-lg",
               "animate-[hologram-flicker_3s_infinite]"
             )}
@@ -126,7 +127,9 @@ export const CosmicLoveLetterModal = ({ isOpen, onClose }: CosmicLoveLetterModal
                   animation: 'scanlines 0.5s linear infinite',
                 }}
               />
-            <p className="text-foreground relative z-10 text-glow">{displayedText}</p>
+            <ScrollArea className="h-full w-full rounded-lg">
+              <p className="text-foreground relative z-10 text-glow p-6 whitespace-pre-wrap">{displayedText}</p>
+            </ScrollArea>
           </div>
           <Button
             variant="ghost"
