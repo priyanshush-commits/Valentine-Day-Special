@@ -4,8 +4,7 @@ import React, { useState, useEffect, useRef, useCallback } from "react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { X, Music, VolumeX } from "lucide-react";
-import * as Tone from "tone";
+import { X } from "lucide-react";
 
 const valentineDays = [
   { day: "Rose Day", emoji: "🌹", angle: 0 },
@@ -37,30 +36,7 @@ const LoveLetterModal = ({
   onClose: () => void;
 }) => {
   const [displayedText, setDisplayedText] = useState("");
-  const [isMusicPlaying, setMusicPlaying] = useState(false);
-  const synthRef = useRef<Tone.Synth | null>(null);
-  const melodyRef = useRef<Tone.Sequence | null>(null);
   
-  useEffect(() => {
-    if (typeof window !== 'undefined' && !synthRef.current) {
-        synthRef.current = new Tone.Synth({
-            oscillator: { type: "fmsine" },
-            envelope: { attack: 0.1, decay: 0.2, sustain: 0.5, release: 0.8 },
-        }).toDestination();
-        synthRef.current.volume.value = -12;
-    }
-    
-    return () => {
-        if (Tone.Transport.state === 'started') {
-            Tone.Transport.stop();
-            Tone.Transport.cancel();
-        }
-        melodyRef.current?.dispose();
-        synthRef.current?.dispose();
-    }
-  }, []);
-
-
   useEffect(() => {
     if (day) {
       let i = 0;
@@ -76,32 +52,8 @@ const LoveLetterModal = ({
       return () => clearInterval(interval);
     } else {
         setDisplayedText("");
-        if(isMusicPlaying) {
-            Tone.Transport.pause();
-            setMusicPlaying(false);
-        }
     }
-  }, [day, isMusicPlaying]);
-
-  const handleMusicToggle = async () => {
-    if(!synthRef.current) return;
-    await Tone.start();
-    if (isMusicPlaying) {
-      Tone.Transport.pause();
-    } else {
-      if (Tone.Transport.state !== 'started') {
-        melodyRef.current = new Tone.Sequence((time, note) => {
-          synthRef.current?.triggerAttackRelease(note, "8n", time);
-        }, ["C4", ["E4", "G4"], "C5", ["E5", "G4"], "A4", "G4", "E4", "D4"]);
-        melodyRef.current.loop = true;
-        melodyRef.current.start(0);
-        Tone.Transport.start();
-      } else {
-        Tone.Transport.start();
-      }
-    }
-    setMusicPlaying(!isMusicPlaying);
-  };
+  }, [day]);
   
   if (!day) return null;
 
@@ -113,14 +65,6 @@ const LoveLetterModal = ({
             <h2 className="text-3xl font-great-vibes text-primary text-glow text-center mb-4">{day.day}</h2>
             <div className="font-alegreya text-lg text-foreground whitespace-pre-wrap leading-relaxed h-64 overflow-y-auto p-4 border border-primary/20 rounded-lg">
                 {displayedText}
-            </div>
-            <div className="absolute top-0 right-0 flex gap-2">
-                <Button variant="ghost" size="icon" onClick={handleMusicToggle} className="text-primary hover:text-primary-foreground hover:bg-primary/80 rounded-full">
-                    {isMusicPlaying ? <VolumeX /> : <Music />}
-                </Button>
-                <Button variant="ghost" size="icon" onClick={onClose} className="text-primary hover:text-primary-foreground hover:bg-primary/80 rounded-full">
-                    <X />
-                </Button>
             </div>
              <div className="absolute inset-0 pointer-events-none">
              </div>
