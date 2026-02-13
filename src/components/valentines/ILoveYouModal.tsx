@@ -1,6 +1,6 @@
 "use client";
 
-import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 
 interface ILoveYouModalProps {
@@ -45,6 +45,9 @@ export const ILoveYouModal = ({ isOpen, onClose }: ILoveYouModalProps) => {
           onClose();
         }}
       >
+        <DialogHeader>
+            <DialogTitle className="sr-only">I Love You</DialogTitle>
+        </DialogHeader>
         {isOpen && Array.from({ length: 100 }).map((_, i) => (
             <ConfettiParticle key={i} id={i} />
         ))}
