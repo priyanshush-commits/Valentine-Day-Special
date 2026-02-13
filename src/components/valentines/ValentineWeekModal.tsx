@@ -78,6 +78,23 @@ export const GalaxyWeekModal = ({ isOpen, onClose }: GalaxyWeekModalProps) => {
   const [api, setApi] = useState<CarouselApi>();
   const [current, setCurrent] = useState(0);
   const [dayData, setDayData] = useState(valentineDays[0]);
+  const [tweenValues, setTweenValues] = useState<number[]>([]);
+  const [isDragging, setIsDragging] = useState(false);
+
+  const onScroll = useCallback(() => {
+    if (!api) return;
+
+    const scrollProgress = api.scrollProgress();
+    const newTweenValues = api.scrollSnapList().map((scrollSnap) => {
+      let diff = scrollSnap - scrollProgress;
+      if (api.options.loop) {
+        if (diff > 0.5) diff -= 1;
+        if (diff < -0.5) diff += 1;
+      }
+      return diff;
+    });
+    setTweenValues(newTweenValues);
+  }, [api]);
 
   useEffect(() => {
     if (!api) return;
@@ -85,21 +102,32 @@ export const GalaxyWeekModal = ({ isOpen, onClose }: GalaxyWeekModalProps) => {
     if (!isOpen) {
       api.scrollTo(0, true);
     }
-
-    setCurrent(api.selectedScrollSnap());
-    setDayData(valentineDays[api.selectedScrollSnap()]);
+    
+    onScroll();
 
     const onSelect = () => {
       setCurrent(api.selectedScrollSnap());
       setDayData(valentineDays[api.selectedScrollSnap()]);
     };
+    
+    const onDragStart = () => setIsDragging(true);
+    const onSettle = () => {
+      setIsDragging(false);
+      onScroll();
+    };
 
     api.on("select", onSelect);
+    api.on("scroll", onScroll);
+    api.on("dragStart", onDragStart);
+    api.on("settle", onSettle);
 
     return () => {
       api.off("select", onSelect);
+      api.off("scroll", onScroll);
+      api.off("dragStart", onDragStart);
+      api.off("settle", onSettle);
     };
-  }, [api, isOpen]);
+  }, [api, isOpen, onScroll]);
 
   const scrollPrev = useCallback(() => api?.scrollPrev(), [api]);
   const scrollNext = useCallback(() => api?.scrollNext(), [api]);
@@ -115,16 +143,28 @@ export const GalaxyWeekModal = ({ isOpen, onClose }: GalaxyWeekModalProps) => {
       <DialogContent className="glassmorphism max-w-md w-full p-0 border-none overflow-hidden">
         <Carousel
           setApi={setApi}
-          className="w-full overflow-hidden"
+          className="w-full"
           opts={{
             loop: true,
           }}
         >
           <CarouselContent className="-ml-4 h-full">
-            {valentineDays.map((day, index) => (
+            {valentineDays.map((day, index) => {
+              const diff = tweenValues[index] ?? 0;
+              const scale = 1.05 - Math.abs(diff) * 0.15;
+              const opacity = 1 - Math.abs(diff) * 0.5;
+              const blur = Math.abs(diff) * 4;
+
+              return (
               <CarouselItem
                 key={index}
                 className="pl-4 basis-full"
+                style={{
+                  transform: `scale(${scale})`,
+                  opacity,
+                  filter: `blur(${blur}px)`,
+                  transition: isDragging ? 'none' : 'transform 0.5s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.5s, filter 0.5s',
+                }}
               >
                 <div className="relative w-full aspect-square overflow-hidden flex items-center justify-center p-8">
                   <p className="font-alegreya text-xl text-center text-foreground text-glow leading-relaxed">
@@ -141,17 +181,17 @@ export const GalaxyWeekModal = ({ isOpen, onClose }: GalaxyWeekModalProps) => {
                   />
                 </div>
               </CarouselItem>
-            ))}
+            )})}
           </CarouselContent>
         </Carousel>
 
         <div className="p-6 pt-4 text-center -mt-24 sm:-mt-20 relative z-20">
           <DialogHeader>
             <DialogTitle className="text-3xl text-foreground font-headline flex items-center justify-center gap-2 text-glow">
-              {dayData.emoji} {dayData.day}
+              {dayData?.emoji} {dayData?.day}
             </DialogTitle>
           </DialogHeader>
-          <p className="mt-2 text-foreground h-10">{dayData.message}</p>
+          <p className="mt-2 text-foreground h-10">{dayData?.message}</p>
           <div className="flex justify-between items-center mt-4">
             <Button
               variant="ghost"
