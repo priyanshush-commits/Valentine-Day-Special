@@ -5,6 +5,7 @@ import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { X } from "lucide-react";
+import { useRouter, useSearchParams } from "next/navigation";
 
 const valentineDays = [
   { day: "Rose Day", emoji: "🌹", angle: 0 },
@@ -84,8 +85,20 @@ const LoveLetterModal = ({
 
 
 export const ValentineWeek = () => {
-  const [isWeekOpen, setWeekOpen] = useState(false);
-  const [selectedDay, setSelectedDay] = useState<{ day: string; emoji: string } | null>(null);
+  const router = useRouter();
+  const searchParams = useSearchParams();
+
+  const isWeekOpen = searchParams.get("week") === "open";
+  const dayParam = searchParams.get("day");
+
+  const selectedDayData = dayParam
+    ? valentineDays.find(
+        (d) => d.day.toLowerCase().replace(/ /g, "-").replace(/’/g, "") === dayParam
+      )
+    : null;
+  const selectedDay = selectedDayData
+    ? { day: selectedDayData.day, emoji: selectedDayData.emoji }
+    : null;
 
   const [rotation, setRotation] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -187,7 +200,20 @@ export const ValentineWeek = () => {
   }, [getAngle, rotation, handleDragMove, handleDragEnd]);
 
   const handleButtonClick = (e: React.MouseEvent<HTMLButtonElement>) => {
-    setWeekOpen(true);
+    router.push('/?week=open', { scroll: false });
+  };
+  
+  const handleDayClick = (day: { day: string; emoji: string }) => {
+    const dayId = day.day.toLowerCase().replace(/ /g, "-").replace(/’/g, "");
+    router.push(`/?week=open&day=${dayId}`, { scroll: false });
+  };
+
+  const handleCloseLetter = () => {
+    router.push('/?week=open', { scroll: false });
+  };
+
+  const handleCloseWeek = () => {
+    router.push('/', { scroll: false });
   };
 
   return (
@@ -201,7 +227,7 @@ export const ValentineWeek = () => {
         </Button>
       </div>
 
-      <Dialog open={isWeekOpen} onOpenChange={setWeekOpen}>
+      <Dialog open={isWeekOpen} onOpenChange={(open) => !open && handleCloseWeek()}>
         <DialogContent className="glassmorphism max-w-none w-screen h-screen flex items-center justify-center p-0 border-none bg-background/50 backdrop-blur-md cursor-grab active:cursor-grabbing">
             <DialogTitle className="sr-only">Valentine Week</DialogTitle>
             <div 
@@ -239,7 +265,7 @@ export const ValentineWeek = () => {
                         <div key={day}>
                             <div className="md:hidden h-24 w-24" style={{'--radius': orbitRadiusMobile, ...positionStyle} as React.CSSProperties}>
                                 <Button
-                                  onClick={() => setSelectedDay({ day, emoji })}
+                                  onClick={() => handleDayClick({ day, emoji })}
                                   className="group w-full h-full rounded-full flex flex-col items-center justify-center p-1 transition-all duration-300 transform hover:scale-110 shadow-lg shadow-primary/30 hover:shadow-primary/50"
                                   style={{ background: 'radial-gradient(circle, hsla(var(--primary-hsl)/0.7), hsla(var(--accent-hsl)/0.7))'}}
                                 >
@@ -250,7 +276,7 @@ export const ValentineWeek = () => {
                             </div>
                             <div className="hidden md:block h-32 w-32" style={{'--radius': orbitRadius, ...positionStyle} as React.CSSProperties}>
                                  <Button
-                                  onClick={() => setSelectedDay({ day, emoji })}
+                                  onClick={() => handleDayClick({ day, emoji })}
                                   className="group w-full h-full rounded-full flex flex-col items-center justify-center p-2 transition-all duration-300 transform hover:scale-110 shadow-lg shadow-primary/30 hover:shadow-primary/50"
                                   style={{ background: 'radial-gradient(circle, hsla(var(--primary-hsl)/0.7), hsla(var(--accent-hsl)/0.7))'}}
                                 >
@@ -266,14 +292,14 @@ export const ValentineWeek = () => {
              <Button
                 variant="ghost"
                 size="icon"
-                onClick={() => setWeekOpen(false)}
+                onClick={handleCloseWeek}
                 className="absolute top-16 right-4 md:top-4 text-primary bg-background/50 hover:text-primary-foreground hover:bg-primary/80 rounded-full z-50"
               >
                 <X />
               </Button>
         </DialogContent>
       </Dialog>
-      <LoveLetterModal day={selectedDay} onClose={() => setSelectedDay(null)} />
+      <LoveLetterModal day={selectedDay} onClose={handleCloseLetter} />
     </>
   );
 };

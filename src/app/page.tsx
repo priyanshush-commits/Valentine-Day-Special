@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { Quote, Rocket, Palette, Clock, Heart } from "lucide-react";
 
 import { LoadingScreen } from "@/components/valentines/LoadingScreen";
@@ -107,7 +107,9 @@ export default function Home() {
               <span className="hidden md:inline">Supernova</span>
             </GlowingButton>
           </div>
-          <ValentineWeek />
+          <Suspense fallback={null}>
+            <ValentineWeek />
+          </Suspense>
         </div>
       </main>
 
