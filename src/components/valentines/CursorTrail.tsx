@@ -5,7 +5,7 @@ import { useState, useEffect } from "react";
 const Particle = ({ x, y, opacity }: { x: number, y: number, opacity: number }) => {
   return (
     <div
-      className="absolute text-primary text-xl pointer-events-none"
+      className="absolute text-primary text-2xl pointer-events-none"
       style={{
         left: x,
         top: y,
@@ -26,14 +26,14 @@ export function CursorTrail() {
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
-      setPoints((prevPoints) => [...prevPoints, { x: e.clientX, y: e.clientY }].slice(-20));
+      setPoints((prevPoints) => [...prevPoints, { x: e.clientX, y: e.clientY }].slice(-30));
     };
     window.addEventListener("mousemove", handleMouseMove);
     return () => window.removeEventListener("mousemove", handleMouseMove);
   }, []);
 
   return (
-    <div className="fixed top-0 left-0 w-full h-full z-2 pointer-events-none">
+    <div className="fixed top-0 left-0 w-full h-full pointer-events-none" style={{ zIndex: 4 }}>
       {points.map((point, index) => (
         <Particle key={index} x={point.x} y={point.y} opacity={(index + 1) / points.length} />
       ))}
