@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import * as Tone from "tone";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { Music, MusicOff } from "lucide-react";
+import { Music, VolumeX } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const loveLetterText = `My Dearest,
@@ -15,17 +15,6 @@ You are the melody that my soul sways to, the warmth in my coldest days, and the
 
 Forever and always,
 Your Secret Admirer ❤️`;
-
-const synth = new Tone.Synth({
-  oscillator: { type: "fmsine" },
-  envelope: { attack: 0.1, decay: 0.2, sustain: 0.5, release: 0.8 },
-}).toDestination();
-
-const melody = new Tone.Sequence((time, note) => {
-    synth.triggerAttackRelease(note, "8n", time);
-}, ["C4", ["E4", "G4"], "C5", ["E5", "G4"], "C4", "G4", "E4", "C4"]).start(0);
-melody.loop = true;
-melody.interval = "4n";
 
 interface LoveLetterModalProps {
   isOpen: boolean;
@@ -38,6 +27,33 @@ export const LoveLetterModal = ({ isOpen, onClose }: LoveLetterModalProps) => {
   const [displayedText, setDisplayedText] = useState("");
   const typingTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
+  const synthRef = useRef<Tone.Synth | null>(null);
+  const melodyRef = useRef<Tone.Sequence | null>(null);
+
+  useEffect(() => {
+    // Initialize Tone.js objects only on the client side, after mount
+    synthRef.current = new Tone.Synth({
+      oscillator: { type: "fmsine" },
+      envelope: { attack: 0.1, decay: 0.2, sustain: 0.5, release: 0.8 },
+    }).toDestination();
+
+    melodyRef.current = new Tone.Sequence((time, note) => {
+        synthRef.current?.triggerAttackRelease(note, "8n", time);
+    }, ["C4", ["E4", "G4"], "C5", ["E5", "G4"], "C4", "G4", "E4", "C4"]).start(0);
+    melodyRef.current.loop = true;
+    melodyRef.current.interval = "4n";
+
+    // Cleanup on component unmount
+    return () => {
+      if (Tone.Transport.state === 'started') {
+        Tone.Transport.stop();
+      }
+      melodyRef.current?.dispose();
+      synthRef.current?.dispose();
+    };
+  }, []);
+
+
   useEffect(() => {
     if (isOpen) {
       setTimeout(() => setEnvelopeOpen(true), 500);
@@ -45,11 +61,11 @@ export const LoveLetterModal = ({ isOpen, onClose }: LoveLetterModalProps) => {
       setEnvelopeOpen(false);
       setDisplayedText("");
       if (isMusicPlaying) {
-        Tone.Transport.stop();
+        Tone.Transport.pause();
         setMusicPlaying(false);
       }
     }
-  }, [isOpen, isMusicPlaying]);
+  }, [isOpen]);
 
   useEffect(() => {
     if (isEnvelopeOpen) {
@@ -131,7 +147,7 @@ export const LoveLetterModal = ({ isOpen, onClose }: LoveLetterModalProps) => {
               className="absolute -top-12 right-0 z-20 text-primary hover:text-primary-foreground hover:bg-primary/80"
               onClick={handleMusicToggle}
             >
-              {isMusicPlaying ? <MusicOff /> : <Music />}
+              {isMusicPlaying ? <VolumeX /> : <Music />}
             </Button>
           </div>
         </div>

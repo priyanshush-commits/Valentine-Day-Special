@@ -13,10 +13,8 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<Theme>('soft-pink-romance');
-  const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
-    setIsMounted(true);
     try {
         const savedTheme = localStorage.getItem('valentine-theme') as Theme | null;
         if (savedTheme && ['soft-pink-romance', 'dark-love-night', 'royal-purple-glow', 'passion-red'].includes(savedTheme)) {
@@ -42,14 +40,6 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = { theme, setTheme };
-
-  if (!isMounted) {
-    return (
-      <body className="font-body antialiased">
-        {children}
-      </body>
-    );
-  }
 
   return (
     <ThemeContext.Provider value={value}>
