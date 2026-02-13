@@ -30,6 +30,7 @@ export default function RootLayout({
       <body className="font-body antialiased">
         <div id="galaxy-container">
           <div id="nebula"></div>
+          <div id="moon"></div>
         </div>
         <div id="stars-small"></div>
         <div id="stars-medium"></div>

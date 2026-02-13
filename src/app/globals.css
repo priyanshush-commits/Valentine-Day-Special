@@ -205,14 +205,16 @@
 #galaxy-container,
 #stars-small,
 #stars-medium,
-#stars-large {
+#stars-large,
+#moon {
   display: none;
 }
 
 .galaxy-dream #galaxy-container,
 .galaxy-dream #stars-small,
 .galaxy-dream #stars-medium,
-.galaxy-dream #stars-large {
+.galaxy-dream #stars-large,
+.galaxy-dream #moon {
   display: block;
 }
 
@@ -235,6 +237,36 @@
     radial-gradient(ellipse at 80% 30%, hsla(var(--accent-hsl) / 0.15), transparent 40%),
     radial-gradient(ellipse at 50% 50%, hsla(240, 50%, 30%, 0.1), transparent 60%);
   animation: nebula-drift 80s alternate infinite ease-in-out;
+}
+
+#moon {
+  position: fixed;
+  top: 10%;
+  right: 15%;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background-color: #f5f3ce;
+  box-shadow: 
+    0 0 40px 10px rgba(255, 255, 255, 0.6),
+    0 0 70px 25px hsla(var(--primary-hsl)/0.3),
+    inset -20px -20px 30px rgba(0,0,0,0.2),
+    inset 10px 10px 15px rgba(255, 255, 255, 0.9);
+  z-index: 1;
+  opacity: 0.9;
+  animation: moon-float 120s infinite alternate ease-in-out;
+}
+
+#moon::after {
+  content: '';
+  position: absolute;
+  top: 10%;
+  left: 10%;
+  width: 80%;
+  height: 80%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+  opacity: 0.5;
 }
 
 #stars-small, #stars-medium, #stars-large {
@@ -297,6 +329,15 @@
 @keyframes nebula-drift {
   from { transform: rotate(0deg) scale(1.2); }
   to { transform: rotate(360deg) scale(1.8); }
+}
+
+@keyframes moon-float {
+  from {
+    transform: translateY(0px) translateX(0px) scale(1);
+  }
+  to {
+    transform: translateY(30px) translateX(-40px) scale(1.05);
+  }
 }
 
 @keyframes heartbeat {
@@ -398,4 +439,13 @@
   0% { box-shadow: 0 0 5px hsla(var(--glow-color), 0.5), 0 0 10px hsla(var(--glow-color), 0.5); }
   50% { box-shadow: 0 0 20px hsla(var(--glow-color), 1), 0 0 30px hsla(var(--glow-color), 0.8); }
   100% { box-shadow: 0 0 5px hsla(var(--glow-color), 0.5), 0 0 10px hsla(var(--glow-color), 0.5); }
+}
+
+@media (max-width: 768px) {
+  #moon {
+    width: 80px;
+    height: 80px;
+    top: 8%;
+    right: 8%;
+  }
 }
