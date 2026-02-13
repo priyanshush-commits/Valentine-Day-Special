@@ -3,6 +3,8 @@
 import { useState, useEffect } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { X } from "lucide-react";
 
 interface SupernovaModalProps {
   isOpen: boolean;
@@ -35,10 +37,11 @@ export const SupernovaModal = ({ isOpen, onClose }: SupernovaModalProps) => {
   return (
     <Dialog open={show} onOpenChange={handleOpenChange}>
       <DialogContent
+        hideCloseButton
         className={cn(
           "bg-transparent border-none shadow-none w-screen h-screen max-w-none max-h-none p-0 flex items-center justify-center transition-all duration-500 overflow-hidden",
         )}
-        onInteractOutside={(e) => e.preventDefault()}
+        onInteractOutside={onClose}
         style={{
           backgroundColor: isExploding ? 'hsla(var(--background-hsl), 0.3)' : 'transparent',
           backdropFilter: isExploding ? 'blur(10px)' : 'blur(0px)',
@@ -79,6 +82,14 @@ export const SupernovaModal = ({ isOpen, onClose }: SupernovaModalProps) => {
                 Our Love Is Written In The Stars ✨
             </h2>
         </div>
+        <Button
+            variant="ghost"
+            size="icon"
+            onClick={onClose}
+            className="absolute top-16 right-4 h-8 w-8 md:top-4 text-primary bg-background/50 hover:text-primary-foreground hover:bg-primary/80 rounded-full z-50"
+          >
+            <X />
+          </Button>
       </DialogContent>
     </Dialog>
   );
