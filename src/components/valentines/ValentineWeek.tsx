@@ -267,7 +267,7 @@ export const ValentineWeek = () => {
                 variant="ghost"
                 size="icon"
                 onClick={() => setWeekOpen(false)}
-                className="absolute top-12 right-4 md:top-4 text-primary bg-background/50 hover:text-primary-foreground hover:bg-primary/80 rounded-full z-50"
+                className="absolute top-16 right-4 md:top-4 text-primary bg-background/50 hover:text-primary-foreground hover:bg-primary/80 rounded-full z-50"
               >
                 <X />
               </Button>
