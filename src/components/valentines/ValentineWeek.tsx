@@ -313,16 +313,18 @@ export const ValentineWeek = () => {
                     const totalRotation = angle + rotation;
                     const positionStyle: React.CSSProperties = {
                         position: 'absolute',
-                        transform: `rotate(${totalRotation}deg) translate(var(--radius)) rotate(-${totalRotation}deg)`,
+                        top: '50%',
+                        left: '50%',
+                        transform: `rotate(${totalRotation}deg) translate(var(--radius)) rotate(-${totalRotation}deg) translate(-50%, -50%)`,
                         transition: isDraggingRef.current ? 'none' : 'transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275)'
                     };
 
                     return (
                         <div key={day}>
-                            <div className="md:hidden" style={{'--radius': orbitRadiusMobile, ...positionStyle} as React.CSSProperties}>
+                            <div className="md:hidden h-24 w-24" style={{'--radius': orbitRadiusMobile, ...positionStyle} as React.CSSProperties}>
                                 <Button
                                   onClick={() => setSelectedDay({ day, emoji })}
-                                  className="group w-24 h-24 rounded-full flex flex-col items-center justify-center p-1 transition-all duration-300 transform hover:scale-110 shadow-lg shadow-primary/30 hover:shadow-primary/50"
+                                  className="group w-full h-full rounded-full flex flex-col items-center justify-center p-1 transition-all duration-300 transform hover:scale-110 shadow-lg shadow-primary/30 hover:shadow-primary/50"
                                   style={{ background: 'radial-gradient(circle, hsla(var(--primary-hsl)/0.7), hsla(var(--accent-hsl)/0.7))'}}
                                 >
                                       <div className="absolute inset-0 rounded-full border-2 border-transparent group-hover:border-primary group-hover:animate-[cosmic-pulse_2s_infinite]"></div>
@@ -330,10 +332,10 @@ export const ValentineWeek = () => {
                                       <span className="text-[10px] text-white font-bold mt-1 tracking-tight text-center">{day}</span>
                                 </Button>
                             </div>
-                            <div className="hidden md:block" style={{'--radius': orbitRadius, ...positionStyle} as React.CSSProperties}>
+                            <div className="hidden md:block h-32 w-32" style={{'--radius': orbitRadius, ...positionStyle} as React.CSSProperties}>
                                  <Button
                                   onClick={() => setSelectedDay({ day, emoji })}
-                                  className="group w-32 h-32 rounded-full flex flex-col items-center justify-center p-2 transition-all duration-300 transform hover:scale-110 shadow-lg shadow-primary/30 hover:shadow-primary/50"
+                                  className="group w-full h-full rounded-full flex flex-col items-center justify-center p-2 transition-all duration-300 transform hover:scale-110 shadow-lg shadow-primary/30 hover:shadow-primary/50"
                                   style={{ background: 'radial-gradient(circle, hsla(var(--primary-hsl)/0.7), hsla(var(--accent-hsl)/0.7))'}}
                                 >
                                       <div className="absolute inset-0 rounded-full border-2 border-transparent group-hover:border-primary group-hover:animate-[cosmic-pulse_2s_infinite]"></div>
