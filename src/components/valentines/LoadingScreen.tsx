@@ -11,7 +11,7 @@ export const LoadingScreen = ({ isLoading }: { isLoading: boolean }) => {
     >
       <AnimatedHeart className="w-32 h-32" />
       <p className="mt-8 text-lg font-headline text-primary text-glow">
-        Preparing with love...
+        Charting our course through the cosmos...
       </p>
     </div>
   );

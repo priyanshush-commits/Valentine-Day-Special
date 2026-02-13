@@ -1,46 +1,46 @@
 {
   "placeholderImages": [
     {
-      "id": "rose",
-      "description": "A beautiful red rose.",
-      "imageUrl": "https://images.unsplash.com/photo-1518621736915-f3b1c41bfd00?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxyZWQlMjByb3NlfGVufDB8fHx8MTc3MDkzODMyMnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "red rose"
+      "id": "planet-rose",
+      "description": "A beautiful rose-colored nebula.",
+      "imageUrl": "https://images.unsplash.com/photo-1506443432602-ac2fcd6f54e0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxyb3NlJTIwbmVidWxhfGVufDB8fHx8MTc3MDk4NTU4N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "rose nebula"
     },
     {
-      "id": "ring",
-      "description": "A sparkling engagement ring in a box.",
-      "imageUrl": "https://images.unsplash.com/photo-1588814096146-e7c56156f9f8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxlbmdhZ2VtZW50JTIwcmluZ3xlbnwwfHx8fDE3NzA4OTE2NzN8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "engagement ring"
+      "id": "planet-propose",
+      "description": "A swirling galaxy resembling a diamond ring.",
+      "imageUrl": "https://images.unsplash.com/photo-1534447677768-be436a0979f9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzd2lyaGluZyUyMGdhbGF4eXxlbnwwfHx8fDE3NzA5ODU2NDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "swirling galaxy"
     },
     {
-      "id": "chocolate",
-      "description": "A box of assorted chocolates.",
-      "imageUrl": "https://images.unsplash.com/photo-1628583119100-abc1b2198062?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxib3glMjBjaG9jb2xhdGVzfGVufDB8fHx8MTc3MDk2NDg1NXww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "box chocolates"
+      "id": "planet-chocolate",
+      "description": "An asteroid field that looks like chocolate chunks.",
+      "imageUrl": "https://images.unsplash.com/photo-1614313663363-59c23576025b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhc3Rlcm9pZCUyMGZpZWxkfGVufDB8fHx8MTc3MDk4NTY3NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "asteroid field"
     },
     {
-      "id": "teddyBear",
-      "description": "A cute brown teddy bear.",
-      "imageUrl": "https://images.unsplash.com/photo-1728493718371-ebc004cf63c3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx0ZWRkeSUyMGJlYXJ8ZW58MHx8fHwxNzcwOTQxNTc1fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "teddy bear"
+      "id": "planet-teddy",
+      "description": "A warm, fuzzy-looking star cluster.",
+      "imageUrl": "https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdGFyJTIwY2x1c3RlcnxlbnwwfHx8fDE3NzA5ODU3MTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "star cluster"
     },
     {
-      "id": "holdingHands",
-      "description": "A couple holding hands.",
-      "imageUrl": "https://images.unsplash.com/photo-1592254765718-02cdd14502fc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxob2xkaW5nJTIwaGFuZHN8ZW58MHx8fHwxNzcwOTIzNDg5fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "holding hands"
+      "id": "planet-promise",
+      "description": "Two galaxies merging together.",
+      "imageUrl": "https://images.unsplash.com/photo-1608178398319-48f814d0750c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxtZXJnaW5nJTIwZ2FsYXhpZXN8ZW58MHx8fHwxNzA5ODU3Nzh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "merging galaxies"
     },
     {
-      "id": "hug",
-      "description": "A couple hugging warmly.",
-      "imageUrl": "https://images.unsplash.com/photo-1652391662470-88d4a44349c6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjb3VwbGUlMjBodWdnaW5nfGVufDB8fHx8MTc3MDk0MzkxOHww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "couple hugging"
+      "id": "planet-hug",
+      "description": "A solar flare embracing a planet.",
+      "imageUrl": "https://images.unsplash.com/photo-1612178620839-8667b2d5f137?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzb2xhciUyMGZsYXJlfGVufDB8fHx8MTc3MDk4NTgwNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "solar flare"
     },
     {
-      "id": "kiss",
-      "description": "A close-up of a romantic kiss.",
-      "imageUrl": "https://images.unsplash.com/photo-1541385496969-a3edfa5a94ed?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxyb21hbnRpYyUyMGtpc3N8ZW58MHx8fHwxNzcwOTY0ODU1fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "romantic kiss"
+      "id": "planet-kiss",
+      "description": "A close-up of a colorful planet's surface.",
+      "imageUrl": "https://images.unsplash.com/photo-1502134249126-b152overwritten?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb2xvcmZ1bCUyMHBsYW5ldCUyMHN1cmZhY2V8ZW58MHx8fHwxNzA5ODU4NDd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "colorful planet"
     }
   ]
 }

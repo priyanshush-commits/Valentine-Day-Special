@@ -11,6 +11,7 @@ export const AnimatedHeart = ({ className }: { className?: string }) => {
           width: 100%;
           height: 100%;
           animation: heartbeat 1.5s infinite;
+          filter: drop-shadow(0 0 15px hsla(var(--primary-hsl) / 0.8));
         }
         .heart::before,
         .heart::after {

@@ -4,35 +4,25 @@ import { useState, useEffect } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 
-interface SurpriseModalProps {
+interface SupernovaModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
-const ConfettiPiece = ({ style }: { style: React.CSSProperties }) => (
-  <div className="absolute w-2 h-4" style={style}></div>
-);
-
-export const SurpriseModal = ({ isOpen, onClose }: SurpriseModalProps) => {
+export const SupernovaModal = ({ isOpen, onClose }: SupernovaModalProps) => {
   const [show, setShow] = useState(false);
-  const [confetti, setConfetti] = useState<any[]>([]);
+  const [isExploding, setExploding] = useState(false);
 
   useEffect(() => {
     if (isOpen) {
       setShow(true);
-      const newConfetti = Array.from({ length: 100 }).map((_, i) => ({
-        id: i,
-        style: {
-          left: `${Math.random() * 100}%`,
-          top: `${Math.random() * -50}vh`,
-          backgroundColor: `hsl(${Math.random() * 360}, 100%, 70%)`,
-          animation: `confetti-fall ${Math.random() * 3 + 2}s linear ${Math.random() * 1}s infinite`,
-          transform: `rotate(${Math.random() * 360}deg)`,
-        },
-      }));
-      setConfetti(newConfetti);
+      setExploding(false); // Reset animation state
+      setTimeout(() => {
+        setExploding(true);
+      }, 100);
     } else {
       setShow(false);
+      setExploding(false);
     }
   }, [isOpen]);
 
@@ -47,27 +37,41 @@ export const SurpriseModal = ({ isOpen, onClose }: SurpriseModalProps) => {
       <DialogContent
         className={cn(
           "bg-transparent border-none shadow-none w-screen h-screen max-w-none max-h-none p-0 flex items-center justify-center transition-all duration-500",
-          isOpen ? "screen-shake" : ""
         )}
         onInteractOutside={(e) => e.preventDefault()}
+        style={{
+          backgroundColor: isExploding ? 'hsla(var(--background-hsl), 0.3)' : 'transparent',
+          backdropFilter: isExploding ? 'blur(10px)' : 'blur(0px)',
+          transition: 'background-color 1s, backdrop-filter 1s'
+        }}
       >
         <DialogHeader className="sr-only">
-          <DialogTitle>Surprise</DialogTitle>
+          <DialogTitle>Supernova Surprise</DialogTitle>
         </DialogHeader>
-        <div className="absolute inset-0 overflow-hidden">
-          {confetti.map(c => <ConfettiPiece key={c.id} style={c.style} />)}
-        </div>
+        
+        {isExploding && (
+          <div 
+            className="absolute inset-0 m-auto w-1 h-1 rounded-full bg-primary"
+            style={{
+              animation: 'supernova-burst 1.5s cubic-bezier(0.23, 1, 0.32, 1) forwards',
+              boxShadow: '0 0 100px 50px hsl(var(--primary-hsl)), 0 0 50px 25px hsl(var(--accent-hsl))',
+            }}
+          />
+        )}
+        
         <div className="relative text-center">
-            <h2 className="text-6xl md:text-9xl font-bold text-primary-foreground font-headline pop-in" style={{ textShadow: "0 0 20px hsl(var(--primary-hsl)), 0 0 50px hsl(var(--primary-hsl))" }}>
-                I Love You
+            <h2 
+              className={cn(
+                "text-5xl md:text-8xl font-bold text-primary-foreground font-headline transition-opacity duration-500",
+                isExploding ? "opacity-100" : "opacity-0"
+              )}
+              style={{ 
+                textShadow: "0 0 20px hsl(var(--primary-hsl)), 0 0 50px hsl(var(--primary-hsl))",
+                transitionDelay: isExploding ? '500ms' : '0ms'
+              }}
+            >
+                Our Love Is Written In The Stars ✨
             </h2>
-            <div className="absolute -inset-12 text-destructive opacity-30">
-                <div className="w-full h-full relative">
-                    <span className="absolute text-8xl top-0 left-0 animate-ping" style={{ animationDelay: '0.2s' }}>❤</span>
-                    <span className="absolute text-6xl bottom-0 right-0 animate-ping" style={{ animationDelay: '0.5s' }}>❤</span>
-                    <span className="absolute text-9xl bottom-1/4 left-1/4 animate-ping" style={{ animationDelay: '0.8s' }}>❤</span>
-                </div>
-            </div>
         </div>
       </DialogContent>
     </Dialog>

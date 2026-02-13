@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 
-const Heart = ({ x, y, opacity }: { x: number, y: number, opacity: number }) => {
+const Particle = ({ x, y, opacity }: { x: number, y: number, opacity: number }) => {
   return (
     <div
       className="absolute text-primary text-xl pointer-events-none"
@@ -13,9 +13,10 @@ const Heart = ({ x, y, opacity }: { x: number, y: number, opacity: number }) => 
         transition: "opacity 0.5s ease-out, transform 0.5s ease-out",
         transform: `translate(-50%, -50%) scale(${opacity})`,
         willChange: 'transform, opacity',
+        filter: 'blur(1px) brightness(1.5)',
       }}
     >
-      ❤️
+      ✨
     </div>
   );
 };
@@ -34,7 +35,7 @@ export function CursorTrail() {
   return (
     <div className="fixed top-0 left-0 w-full h-full z-50 pointer-events-none">
       {points.map((point, index) => (
-        <Heart key={index} x={point.x} y={point.y} opacity={(index + 1) / points.length} />
+        <Particle key={index} x={point.x} y={point.y} opacity={(index + 1) / points.length} />
       ))}
     </div>
   );

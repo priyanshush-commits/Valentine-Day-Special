@@ -4,8 +4,8 @@ import { ThemeProvider } from '@/providers/ThemeProvider';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'Ethereal Valentine',
-  description: 'Made with love, coded with heart...',
+  title: 'Our Universe',
+  description: 'Our love is written in the stars...',
 };
 
 export default function RootLayout({
@@ -14,7 +14,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="soft-pink-romance" suppressHydrationWarning>
+    <html lang="en" className="galaxy-dream" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link

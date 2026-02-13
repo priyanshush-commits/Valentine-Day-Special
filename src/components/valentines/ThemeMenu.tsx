@@ -9,10 +9,9 @@ import {
 import { useTheme, type Theme } from "@/providers/ThemeProvider";
 
 const themes: { name: string; id: Theme }[] = [
-  { name: "Soft Pink Romance", id: "soft-pink-romance" },
+  { name: "Galaxy Dream", id: "galaxy-dream" },
   { name: "Dark Love Night", id: "dark-love-night" },
-  { name: "Royal Purple Glow", id: "royal-purple-glow" },
-  { name: "Passion Red", id: "passion-red" },
+  { name: "Soft Pink Romance", id: "soft-pink-romance" },
 ];
 
 export function ThemeMenu({ children }: { children: React.ReactNode }) {

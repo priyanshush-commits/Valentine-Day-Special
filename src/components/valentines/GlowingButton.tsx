@@ -8,13 +8,13 @@ export const GlowingButton = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, children, ...props }, ref) => {
     return (
       <div className="relative group">
-        <div className="absolute -inset-0.5 bg-gradient-to-r from-pink-600 to-purple-600 rounded-lg blur opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-tilt"></div>
+        <div className="absolute -inset-0.5 bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600 rounded-lg blur opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-[cosmic-pulse_4s_ease-in-out_infinite]"></div>
          <Button
             ref={ref}
             className={cn(
                 "relative w-full h-14 sm:h-16 text-base sm:text-lg flex items-center justify-center gap-2",
-                "bg-background text-foreground hover:bg-background/80",
-                "border-2 border-primary/50",
+                "bg-background/80 text-foreground hover:bg-background/90",
+                "border-2 border-primary/30",
                 "shadow-lg shadow-primary/20 hover:shadow-primary/40",
                 "transition-all duration-300 transform group-hover:scale-105",
                 className

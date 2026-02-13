@@ -1,27 +1,25 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Heart, Palette, Mail, BarChart, Gift } from "lucide-react";
+import { Sparkles, Quote, HeartHandshake, Rocket, Palette } from "lucide-react";
 
 import { LoadingScreen } from "@/components/valentines/LoadingScreen";
-import { FloatingHearts } from "@/components/valentines/FloatingHearts";
+import { CosmicObjects } from "@/components/valentines/FloatingHearts";
 import { CursorTrail } from "@/components/valentines/CursorTrail";
 import { TypingSubtitle } from "@/components/valentines/TypingSubtitle";
 import { GlowingButton } from "@/components/valentines/GlowingButton";
-import { ValentineWeekModal } from "@/components/valentines/ValentineWeekModal";
-import { LoveLetterModal } from "@/components/valentines/LoveLetterModal";
-import { LoveMeterModal } from "@/components/valentines/LoveMeterModal";
-import { SurpriseModal } from "@/components/valentines/SurpriseModal";
+import { GalaxyWeekModal } from "@/components/valentines/ValentineWeekModal";
+import { CosmicLoveLetterModal } from "@/components/valentines/LoveLetterModal";
+import { ConstellationModal } from "@/components/valentines/LoveMeterModal";
+import { SupernovaModal } from "@/components/valentines/SurpriseModal";
 import { ThemeMenu } from "@/components/valentines/ThemeMenu";
-import { useTheme } from "@/providers/ThemeProvider";
 
-type ModalType = "week" | "letter" | "meter" | "surprise" | null;
+type ModalType = "week" | "letter" | "constellation" | "supernova" | null;
 
 export default function Home() {
   const [loading, setLoading] = useState(true);
   const [activeModal, setActiveModal] = useState<ModalType>(null);
   const [isMounted, setIsMounted] = useState(false);
-  const { theme } = useTheme();
 
   useEffect(() => {
     setIsMounted(true);
@@ -34,11 +32,11 @@ export default function Home() {
   useEffect(() => {
     const handleMouseMove = (event: MouseEvent) => {
       const { clientX, clientY } = event;
-      const x = (clientX / window.innerWidth - 0.5) * -40;
-      const y = (clientY / window.innerHeight - 0.5) * -30;
+      const x = (clientX / window.innerWidth - 0.5) * -50;
+      const y = (clientY / window.innerHeight - 0.5) * -40;
       setParallaxStyle({
-        transform: `translate(${x}px, ${y}px) scale(1.1)`,
-        transition: 'transform 0.1s ease-out',
+        transform: `translate3d(${x}px, ${y}px, 0) scale(1.1)`,
+        transition: 'transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
       });
     };
 
@@ -51,15 +49,18 @@ export default function Home() {
     };
   }, [loading]);
 
-
   if (!isMounted) {
     return <LoadingScreen />;
   }
 
   return (
     <>
+      <div className="shooting-star" style={{ animationDelay: '0s' }} />
+      <div className="shooting-star" style={{ top: '20%', animationDelay: '5s', animationDuration: '10s' }} />
+      <div className="shooting-star" style={{ top: '80%', animationDelay: '12s', animationDuration: '8s' }} />
+
       <LoadingScreen isLoading={loading} />
-      <FloatingHearts />
+      <CosmicObjects />
       <CursorTrail />
 
       <main className="relative z-10 flex min-h-screen w-full flex-col items-center justify-center p-4 sm:p-8 overflow-hidden">
@@ -67,13 +68,14 @@ export default function Home() {
           className="relative text-center flex flex-col items-center justify-center transition-opacity duration-1000"
           style={{ opacity: loading ? 0 : 1 }}
         >
-          <div style={parallaxStyle} className="absolute inset-0"></div>
+          <div style={parallaxStyle} className="absolute inset-0 bg-no-repeat bg-center bg-cover" />
+          
           <h1
             className="text-5xl sm:text-7xl md:text-8xl font-headline font-bold text-primary text-glow heartbeat"
             style={{ animationDelay: '1s' }}
           >
-            Happy Valentine’s Day
-            <span className="text-destructive animate-ping inline-block ml-2">❤️</span>
+            You Are My Universe
+            <span className="text-destructive animate-ping inline-block ml-2 text-3xl sm:text-5xl">❤️</span>
           </h1>
           <TypingSubtitle />
 
@@ -85,33 +87,33 @@ export default function Home() {
               </GlowingButton>
             </ThemeMenu>
 
-            <GlowingButton onClick={() => setActiveModal("week")} aria-label="Open Valentine Week">
-              <Heart className="w-5 h-5 sm:w-6 sm:h-6" />
-              <span className="hidden md:inline">Week</span>
+            <GlowingButton onClick={() => setActiveModal("week")} aria-label="Open Galaxy Week">
+              <Sparkles className="w-5 h-5 sm:w-6 sm:h-6" />
+              <span className="hidden md:inline">Galaxy Week</span>
             </GlowingButton>
 
-            <GlowingButton onClick={() => setActiveModal("letter")} aria-label="Open Love Letter">
-              <Mail className="w-5 h-5 sm:w-6 sm:h-6" />
-              <span className="hidden md:inline">Letter</span>
+            <GlowingButton onClick={() => setActiveModal("letter")} aria-label="Open Cosmic Letter">
+              <Quote className="w-5 h-5 sm:w-6 sm:h-6" />
+              <span className="hidden md:inline">Cosmic Letter</span>
             </GlowingButton>
 
-            <GlowingButton onClick={() => setActiveModal("meter")} aria-label="Open Love Meter">
-              <BarChart className="w-5 h-5 sm:w-6 sm:h-6" />
-              <span className="hidden md:inline">Meter</span>
+            <GlowingButton onClick={() => setActiveModal("constellation")} aria-label="Open Constellation Love">
+              <HeartHandshake className="w-5 h-5 sm:w-6 sm:h-6" />
+              <span className="hidden md:inline">Constellation</span>
             </GlowingButton>
 
-            <GlowingButton onClick={() => setActiveModal("surprise")} aria-label="Open Surprise" className="col-span-2 sm:col-span-1">
-              <Gift className="w-5 h-5 sm:w-6 sm:h-6" />
-              <span className="hidden md:inline">Surprise</span>
+            <GlowingButton onClick={() => setActiveModal("supernova")} aria-label="Open Supernova Surprise" className="col-span-2 sm:col-span-1">
+              <Rocket className="w-5 h-5 sm:w-6 sm:h-6" />
+              <span className="hidden md:inline">Supernova</span>
             </GlowingButton>
           </div>
         </div>
       </main>
 
-      <ValentineWeekModal isOpen={activeModal === "week"} onClose={() => setActiveModal(null)} />
-      <LoveLetterModal isOpen={activeModal === "letter"} onClose={() => setActiveModal(null)} />
-      <LoveMeterModal isOpen={activeModal === "meter"} onClose={() => setActiveModal(null)} />
-      <SurpriseModal isOpen={activeModal === "surprise"} onClose={() => setActiveModal(null)} />
+      <GalaxyWeekModal isOpen={activeModal === "week"} onClose={() => setActiveModal(null)} />
+      <CosmicLoveLetterModal isOpen={activeModal === "letter"} onClose={() => setActiveModal(null)} />
+      <ConstellationModal isOpen={activeModal === "constellation"} onClose={() => setActiveModal(null)} />
+      <SupernovaModal isOpen={activeModal === "supernova"} onClose={() => setActiveModal(null)} />
     </>
   );
 }

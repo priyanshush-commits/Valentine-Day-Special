@@ -4,62 +4,53 @@ import { useEffect, useState } from "react";
 import { useTheme } from "@/providers/ThemeProvider";
 
 const colors = {
+  'galaxy-dream': ['hsl(var(--primary-hsl))', 'hsl(var(--accent-hsl))', '#a78bfa', '#f472b6'],
   'soft-pink-romance': ['#d44e7f', '#f472b6', '#f9a8d4'],
   'dark-love-night': ['#f472b6', '#ec4899', '#d946ef'],
-  'royal-purple-glow': ['#a855f7', '#c084fc', '#d8b4fe'],
-  'passion-red': ['#ef4444', '#f87171', '#fb7185'],
 };
 
-export const FloatingHearts = () => {
-  const [hearts, setHearts] = useState<any[]>([]);
+export const CosmicObjects = () => {
+  const [objects, setObjects] = useState<any[]>([]);
   const { theme } = useTheme();
 
   useEffect(() => {
-    const createHearts = () => {
-      const newHearts = Array.from({ length: 20 }).map((_, i) => ({
-        id: i,
-        style: {
-          left: `${Math.random() * 100}vw`,
-          animationDuration: `${Math.random() * 5 + 5}s`,
-          animationDelay: `${Math.random() * 5}s`,
-          fontSize: `${Math.random() * 20 + 10}px`,
-          color: colors[theme][Math.floor(Math.random() * colors[theme].length)],
-        },
-      }));
-      setHearts(newHearts);
+    const createObjects = () => {
+      const newObjects = Array.from({ length: 30 }).map((_, i) => {
+        const isHeart = Math.random() > 0.7;
+        const size = isHeart ? Math.random() * 25 + 15 : Math.random() * 3 + 1;
+        const themeColors = colors[theme as keyof typeof colors] || colors['galaxy-dream'];
+
+        return {
+          id: i,
+          char: isHeart ? '♥' : '•',
+          style: {
+            left: `${Math.random() * 100}vw`,
+            animationDuration: `${Math.random() * 20 + 15}s`,
+            animationDelay: `${Math.random() * 15}s`,
+            fontSize: `${size}px`,
+            color: themeColors[Math.floor(Math.random() * themeColors.length)],
+            filter: isHeart ? `drop-shadow(0 0 10px ${themeColors[Math.floor(Math.random() * themeColors.length)]})` : `blur(${Math.random() > 0.5 ? '1px' : '0px'})`,
+            opacity: Math.random() * 0.5 + 0.5,
+          },
+        }
+      });
+      setObjects(newObjects);
     };
     
-    createHearts();
+    createObjects();
   }, [theme]);
 
   return (
     <div className="fixed top-0 left-0 w-full h-full overflow-hidden z-0 pointer-events-none">
-      {hearts.map(heart => (
+      {objects.map(obj => (
         <div
-          key={heart.id}
-          className="absolute bottom-[-50px] animate-float"
-          style={heart.style}
+          key={obj.id}
+          className="absolute bottom-[-50px] animate-float-cosmic"
+          style={obj.style}
         >
-          ♥
+          {obj.char}
         </div>
       ))}
-       <style jsx>{`
-        @keyframes float {
-          0% {
-            transform: translateY(0);
-            opacity: 1;
-          }
-          100% {
-            transform: translateY(-110vh);
-            opacity: 0;
-          }
-        }
-        .animate-float {
-          animation-name: float;
-          animation-timing-function: linear;
-          animation-iteration-count: infinite;
-        }
-      `}</style>
     </div>
   );
 };

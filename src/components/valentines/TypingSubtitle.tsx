@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 
-const text = "Made with love, coded with heart...";
+const text = "In this infinite galaxy, I choose you...";
 
 export const TypingSubtitle = () => {
   const [displayedText, setDisplayedText] = useState("");
