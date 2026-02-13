@@ -336,10 +336,53 @@
   100% { transform: translateY(10px); }
 }
 
-@keyframes supernova-burst {
-  0% { transform: scale(0); opacity: 0.5; }
-  50% { opacity: 1; }
-  100% { transform: scale(1.5); opacity: 0; }
+.supernova-core {
+  position: absolute;
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  background: radial-gradient(circle, white, hsla(var(--primary-hsl) / 0.8) 20%, hsla(var(--accent-hsl) / 0.5) 60%, transparent 70%);
+  animation: supernova-core-anim 1.5s forwards cubic-bezier(0.1, 0.7, 1.0, 0.1);
+  transform: scale(0);
+}
+
+.supernova-shockwave {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 3px solid hsla(var(--primary-hsl) / 0.8);
+  animation: supernova-shockwave-anim 1.5s forwards ease-out;
+  opacity: 0;
+  box-shadow: 0 0 20px hsla(var(--primary-hsl) / 0.5);
+}
+
+.supernova-particle {
+  position: absolute;
+  width: 100px; /* length of the streak */
+  height: 2px;
+  background: linear-gradient(90deg, hsla(var(--primary-hsl) / 0.8), transparent);
+  animation: supernova-particle-anim 1.5s forwards ease-out;
+  opacity: 0;
+  transform-origin: left;
+}
+
+@keyframes supernova-core-anim {
+  0% { transform: scale(0); opacity: 1; filter: brightness(4); }
+  20% { transform: scale(1.2); opacity: 0.8; filter: brightness(2); }
+  100% { transform: scale(0.9); opacity: 0; filter: brightness(0.5); }
+}
+
+@keyframes supernova-shockwave-anim {
+  0% { opacity: 0; transform: scale(0); }
+  5% { opacity: 1; }
+  100% { opacity: 0; transform: scale(50); }
+}
+
+@keyframes supernova-particle-anim {
+  0% { opacity: 0; transform: translateX(0) scaleX(0.1); }
+  15% { opacity: 1; transform: translateX(0) scaleX(0.5); }
+  100% { opacity: 0; transform: translateX(400px) scaleX(1.2); }
 }
 
 @keyframes shooting-star-anim {

@@ -36,7 +36,7 @@ export const SupernovaModal = ({ isOpen, onClose }: SupernovaModalProps) => {
     <Dialog open={show} onOpenChange={handleOpenChange}>
       <DialogContent
         className={cn(
-          "bg-transparent border-none shadow-none w-screen h-screen max-w-none max-h-none p-0 flex items-center justify-center transition-all duration-500",
+          "bg-transparent border-none shadow-none w-screen h-screen max-w-none max-h-none p-0 flex items-center justify-center transition-all duration-500 overflow-hidden",
         )}
         onInteractOutside={(e) => e.preventDefault()}
         style={{
@@ -45,18 +45,25 @@ export const SupernovaModal = ({ isOpen, onClose }: SupernovaModalProps) => {
           transition: 'background-color 1s, backdrop-filter 1s'
         }}
       >
-        <DialogHeader className="sr-only">
-          <DialogTitle>Supernova Surprise</DialogTitle>
+        <DialogHeader>
+          <DialogTitle className="sr-only">Supernova Surprise</DialogTitle>
         </DialogHeader>
         
         {isExploding && (
-          <div 
-            className="absolute inset-0 m-auto w-1 h-1 rounded-full bg-primary"
-            style={{
-              animation: 'supernova-burst 1.5s cubic-bezier(0.23, 1, 0.32, 1) forwards',
-              boxShadow: '0 0 100px 50px hsl(var(--primary-hsl)), 0 0 50px 25px hsl(var(--accent-hsl))',
-            }}
-          />
+          <div className="absolute inset-0 m-auto flex items-center justify-center pointer-events-none">
+            <div className="supernova-core" />
+            <div className="supernova-shockwave" />
+            {Array.from({ length: 50 }).map((_, i) => (
+              <div
+                key={i}
+                className="supernova-particle"
+                style={{
+                  transform: `rotate(${Math.random() * 360}deg)`,
+                  animationDelay: `${Math.random() * 0.2}s`,
+                }}
+              />
+            ))}
+          </div>
         )}
         
         <div className="relative text-center">
@@ -66,7 +73,7 @@ export const SupernovaModal = ({ isOpen, onClose }: SupernovaModalProps) => {
                 isExploding ? "opacity-100" : "opacity-0"
               )}
               style={{ 
-                transitionDelay: isExploding ? '500ms' : '0ms'
+                transitionDelay: isExploding ? '800ms' : '0ms'
               }}
             >
                 Our Love Is Written In The Stars ✨
