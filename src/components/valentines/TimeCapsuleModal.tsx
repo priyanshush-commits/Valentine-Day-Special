@@ -62,7 +62,7 @@ export const TimeCapsuleModal = ({ isOpen, onClose }: TimeCapsuleModalProps) => 
 
   return (
     <Dialog open={isOpen} onOpenChange={handleOpenChange}>
-      <DialogContent className="glassmorphism max-w-lg w-full p-8 border-none overflow-hidden aspect-video flex flex-col items-center justify-center">
+      <DialogContent className="glassmorphism max-w-lg w-full p-8 border-none flex flex-col items-center justify-center">
         <DialogHeader>
           <DialogTitle className="text-3xl text-center text-primary font-headline text-glow">
             Cosmic Time Capsule
@@ -76,7 +76,7 @@ export const TimeCapsuleModal = ({ isOpen, onClose }: TimeCapsuleModalProps) => 
           <div className="w-full text-center flex flex-col items-center justify-center gap-4 p-4 animate-fade-in">
              <div
               className={cn(
-                "relative w-full h-full p-6 font-alegreya text-lg whitespace-pre-wrap transition-opacity duration-1000",
+                "relative w-full p-6 font-alegreya text-lg whitespace-pre-wrap transition-opacity duration-1000",
                 "border-2 border-primary/50 rounded-lg",
                 "animate-[hologram-flicker_3s_infinite]"
               )}
