@@ -2,6 +2,8 @@
 
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { X } from "lucide-react";
 
 interface ILoveYouModalProps {
   isOpen: boolean;
@@ -31,6 +33,7 @@ export const ILoveYouModal = ({ isOpen, onClose }: ILoveYouModalProps) => {
   return (
     <Dialog open={isOpen} onOpenChange={handleOpenChange}>
       <DialogContent
+        hideCloseButton
         className={cn(
           "bg-transparent border-none shadow-none w-screen h-screen max-w-none max-h-none p-0 flex items-center justify-center transition-all duration-500 overflow-hidden",
           "data-[state=open]:animate-in data-[state=open]:fade-in-0",
@@ -58,6 +61,14 @@ export const ILoveYouModal = ({ isOpen, onClose }: ILoveYouModalProps) => {
                 I Love You
             </h2>
         </div>
+         <Button
+            variant="ghost"
+            size="icon"
+            onClick={onClose}
+            className="absolute top-16 right-4 h-8 w-8 md:top-4 text-primary bg-background/50 hover:text-primary-foreground hover:bg-primary/80 rounded-full z-50"
+          >
+            <X />
+          </Button>
       </DialogContent>
     </Dialog>
   );
