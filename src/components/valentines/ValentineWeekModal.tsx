@@ -88,6 +88,7 @@ export const GalaxyWeekModal = ({ isOpen, onClose }: GalaxyWeekModalProps) => {
 
     const engine = api.internalEngine();
     const scrollSnaps = api.scrollSnapList();
+    const scrollBodySize = engine.scrollBody.size;
 
     const tweenFactors = scrollSnaps.map((scrollSnap) => {
       let diffToTarget = scrollSnap - engine.location.get();
@@ -100,18 +101,22 @@ export const GalaxyWeekModal = ({ isOpen, onClose }: GalaxyWeekModalProps) => {
             const sign = Math.sign(target);
             if (sign === -1) {
               diffToTarget =
-                scrollSnap - (engine.location.get() - engine.scrollBody.size);
+                scrollSnap - (engine.location.get() - scrollBodySize);
             }
             if (sign === 1) {
               diffToTarget =
-                scrollSnap - (engine.location.get() + engine.scrollBody.size);
+                scrollSnap - (engine.location.get() + scrollBodySize);
             }
           }
         });
       }
 
+      if (scrollBodySize === 0) {
+        return diffToTarget === 0 ? 1 : 0;
+      }
+
       const tweenValue =
-        1 - Math.abs(diffToTarget / (engine.scrollBody.size / 2));
+        1 - Math.abs(diffToTarget / (scrollBodySize / 2));
       return numberWithinRange(tweenValue, 0, 1);
     });
     setTweenValues(tweenFactors);
