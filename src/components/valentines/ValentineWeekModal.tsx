@@ -1,24 +1,55 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Image from "next/image";
-import { placeHolderImages } from "@/lib/placeholder-images";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const valentineDays = [
-  { day: "Rose Nebula", emoji: "🌹", message: "A universe of beauty, just like a rose.", image: "planet-rose" },
-  { day: "Proposal Black Hole", emoji: "💍", message: "My love for you is as inescapable as a black hole.", image: "planet-propose" },
-  { day: "Chocolate Asteroids", emoji: "🍫", message: "Life with you is sweeter than a meteor shower of chocolate.", image: "planet-chocolate" },
-  { day: "Teddy Bear Star", emoji: "🧸", message: "A cosmic hug to my favorite star.", image: "planet-teddy" },
-  { day: "Promise Supernova", emoji: "🤝", message: "I promise to love you across all galaxies and dimensions.", image: "planet-promise" },
-  { day: "Hug Constellation", emoji: "🤗", message: "Lost in the constellation of your embrace.", image: "planet-hug" },
-  { day: "Kiss Comet", emoji: "💋", message: "Your kiss travels through my heart like a comet.", image: "planet-kiss" },
+  {
+    day: "Rose Nebula",
+    emoji: "🌹",
+    message: "A universe of beauty, just like a rose.",
+    fullMessage: "In the cosmos of my heart, you are the most radiant rose, each petal a star, each thought of you a galaxy.",
+  },
+  {
+    day: "Proposal Black Hole",
+    emoji: "💍",
+    message: "My love for you is an inescapable gravity.",
+    fullMessage: "Let's merge our worlds into a single, brilliant galaxy. Will you be the constant star in my sky?",
+  },
+  {
+    day: "Chocolate Asteroids",
+    emoji: "🍫",
+    message: "Life with you is sweeter than a meteor shower of chocolate.",
+    fullMessage: "You sweeten my universe. Each moment with you is a delicious discovery, sweeter than any cosmic dust or chocolate asteroid.",
+  },
+  {
+    day: "Teddy Bear Star",
+    emoji: "🧸",
+    message: "A cosmic hug to my favorite star.",
+    fullMessage: "In the vastness of space, you are my cozy constellation, my warm and cuddly teddy bear star. Your hugs are my favorite nebula.",
+  },
+  {
+    day: "Promise Supernova",
+    emoji: "🤝",
+    message: "I promise to love you across all galaxies and dimensions.",
+    fullMessage: "I promise to be your gravity when you feel adrift, to be your light in the darkness, and to love you with the fire of a supernova, forever.",
+  },
+  {
+    day: "Hug Constellation",
+    emoji: "🤗",
+    message: "Lost in the constellation of your embrace.",
+    fullMessage: "Your embrace is my favorite constellation, a place where I feel perfectly aligned and infinitely safe. Let me stay here forever.",
+  },
+  {
+    day: "Kiss Comet",
+    emoji: "💋",
+    message: "Your kiss travels through my heart like a comet.",
+    fullMessage: "Every kiss from you is a comet streaking across my soul, leaving a trail of stardust and light that brightens my entire existence.",
+  },
 ];
-
-const getImage = (id: string) => placeHolderImages.find(img => img.id === id);
 
 interface GalaxyWeekModalProps {
   isOpen: boolean;
@@ -60,35 +91,21 @@ export const GalaxyWeekModal = ({ isOpen, onClose }: GalaxyWeekModalProps) => {
     <Dialog open={isOpen} onOpenChange={handleOpenChange}>
       <DialogContent className="glassmorphism max-w-sm w-full p-0 border-none overflow-hidden">
         <div className="relative w-full aspect-square overflow-hidden">
-          {valentineDays.map((day, index) => {
-            const img = getImage(day.image);
-            return (
-              <div
-                key={day.day}
-                className={cn(
-                  "absolute inset-0 transition-opacity duration-500",
-                  index === currentDay ? "opacity-100 z-10" : "opacity-0"
-                )}
-              >
-                {img && (
-                  <div className="w-full h-full">
-                    <Image
-                      src={img.imageUrl}
-                      alt={day.day}
-                      fill
-                      className={cn(
-                          "object-cover transition-transform duration-700 ease-in-out",
-                          index === currentDay ? "scale-100 rotate-0" : "scale-125 -rotate-12"
-                      )}
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    />
-                  </div>
-                )}
-                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-                 <div className="absolute inset-0 ring-4 ring-primary/30 ring-inset animate-pulse" />
-              </div>
-            );
-          })}
+          {valentineDays.map((day, index) => (
+            <div
+              key={day.day}
+              className={cn(
+                "absolute inset-0 transition-opacity duration-700 ease-in-out flex items-center justify-center p-8",
+                index === currentDay ? "opacity-100 z-10" : "opacity-0"
+              )}
+            >
+              <p className="font-alegreya text-xl text-center text-foreground text-glow leading-relaxed">
+                {day.fullMessage}
+              </p>
+            </div>
+          ))}
+           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+           <div className="absolute inset-0 ring-4 ring-primary/30 ring-inset animate-pulse" />
         </div>
         <div className="p-6 pt-4 text-center -mt-20 relative z-20">
           <DialogHeader>
@@ -103,7 +120,7 @@ export const GalaxyWeekModal = ({ isOpen, onClose }: GalaxyWeekModalProps) => {
             </Button>
             <div className="flex gap-1.5">
                 {valentineDays.map((_, index) => (
-                    <button key={index} onClick={() => setCurrentDay(index)} className={cn("w-2 h-2 rounded-full bg-foreground/50 transition-all", { "bg-foreground w-4 ring-2 ring-primary": currentDay === index })}></button>
+                    <button key={index} onClick={() => setCurrentDay(index)} className={cn("w-2 h-2 rounded-full bg-foreground/50 transition-all", { "bg-primary w-4 ring-2 ring-primary/50": currentDay === index })}></button>
                 ))}
             </div>
             <Button variant="ghost" size="icon" onClick={() => handleNav('next')} className="rounded-full">
