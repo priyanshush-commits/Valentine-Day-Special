@@ -114,7 +114,7 @@ export const GalaxyWeekModal = ({ isOpen, onClose }: GalaxyWeekModalProps) => {
       if (scrollBodySize === 0) {
         return diffToTarget === 0 ? 1 : 0;
       }
-
+      
       const tweenValue =
         1 - Math.abs(diffToTarget / (scrollBodySize / 2));
       return numberWithinRange(tweenValue, 0, 1);
