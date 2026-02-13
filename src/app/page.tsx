@@ -13,7 +13,6 @@ import { CosmicLoveLetterModal } from "@/components/valentines/LoveLetterModal";
 import { SupernovaModal } from "@/components/valentines/SurpriseModal";
 import { ThemeMenu } from "@/components/valentines/ThemeMenu";
 import { TimeCapsuleModal } from "@/components/valentines/TimeCapsuleModal";
-import { ClickStarBlast } from "@/components/valentines/ClickStarBlast";
 
 type ModalType = "week" | "letter" | "supernova" | "time-capsule" | null;
 
@@ -56,7 +55,6 @@ export default function Home() {
 
   return (
     <>
-      <ClickStarBlast />
       <div className="shooting-star" style={{ animationDelay: '0s' }} />
       <div className="shooting-star" style={{ top: '20%', animationDelay: '5s', animationDuration: '10s' }} />
       <div className="shooting-star" style={{ top: '80%', animationDelay: '12s', animationDuration: '8s' }} />
