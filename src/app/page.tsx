@@ -76,7 +76,6 @@ export default function Home() {
             style={{ animationDelay: '1s' }}
           >
             You Are My Universe
-            <span className="text-destructive animate-ping inline-block ml-2 text-3xl sm:text-5xl">❤️</span>
           </h1>
           <TypingSubtitle />
 

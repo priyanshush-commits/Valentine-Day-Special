@@ -15,7 +15,7 @@ const valentineDays = [
   { day: "Promise Day", emoji: "🤞", angle: 180 },
   { day: "Hug Day", emoji: "🤗", angle: 225 },
   { day: "Kiss Day", emoji: "😘", angle: 270 },
-  { day: "Valentine’s Day", emoji: "❤️", angle: 315 },
+  { day: "Valentine’s Day", emoji: "🎁", angle: 315 },
 ];
 
 const loveLetters: { [key: string]: string } = {
@@ -28,12 +28,6 @@ const loveLetters: { [key: string]: string } = {
     "Kiss Day": "My Darling,\n\nYour kiss is a spark that ignites a supernova in my soul. It's a language that speaks of love without a single word.\n\nKisses,",
     "Valentine’s Day": "My Valentine,\n\nYou are not just my valentine, you are my sun, my moon, and all my stars. My love for you is as infinite as the universe itself. I love you.\n\nEternally yours,"
 };
-
-const FloatingHeart = ({ style }: { style: React.CSSProperties }) => (
-  <div className="floating-heart" style={style}>
-    💖
-  </div>
-);
 
 const LoveLetterModal = ({
   day,
@@ -129,21 +123,7 @@ const LoveLetterModal = ({
                 </Button>
             </div>
              <div className="absolute inset-0 pointer-events-none">
-                {Array.from({ length: 15 }).map((_, i) => (
-                    <div
-                        key={i}
-                        className="absolute text-primary animate-float-cosmic text-lg"
-                        style={{
-                            left: `${Math.random() * 100}%`,
-                            animationDuration: `${Math.random() * 15 + 10}s`,
-                            animationDelay: `${Math.random() * 10}s`,
-                            opacity: Math.random() * 0.4 + 0.2
-                        }}
-                    >
-                        ❤️
-                    </div>
-                ))}
-            </div>
+             </div>
         </div>
       </DialogContent>
     </Dialog>
@@ -153,7 +133,6 @@ const LoveLetterModal = ({
 
 export const ValentineWeek = () => {
   const [isWeekOpen, setWeekOpen] = useState(false);
-  const [hearts, setHearts] = useState<{ id: number; style: React.CSSProperties }[]>([]);
   const [selectedDay, setSelectedDay] = useState<{ day: string; emoji: string } | null>(null);
 
   const [rotation, setRotation] = useState(0);
@@ -165,6 +144,19 @@ export const ValentineWeek = () => {
   const lastAngleRef = useRef(0);
   const lastTimeRef = useRef(0);
   const animationFrameRef = useRef<number>();
+  
+  const orbitRadius = "clamp(150px, 30vw, 250px)";
+  const orbitRadiusMobile = "clamp(120px, 40vw, 180px)";
+
+  useEffect(() => {
+    const handleResize = () => {
+        // Re-center or adjust layout on resize if necessary
+    };
+    window.addEventListener('resize', handleResize);
+    return () => {
+        window.removeEventListener('resize', handleResize);
+    };
+  }, []);
 
   const getAngle = useCallback((x: number, y: number) => {
     if (!containerRef.current) return 0;
@@ -242,46 +234,18 @@ export const ValentineWeek = () => {
     window.addEventListener('touchend', handleDragEnd);
   }, [getAngle, rotation, handleDragMove, handleDragEnd]);
 
-
   const handleButtonClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     setWeekOpen(true);
   };
-
-  const handleButtonHover = (e: React.MouseEvent<HTMLButtonElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const newHearts = Array.from({ length: 5 }).map((_, i) => ({
-      id: Date.now() + i,
-      style: {
-        left: `${Math.random() * rect.width}px`,
-        top: `${Math.random() * rect.height}px`,
-      },
-    }));
-    setHearts((prev) => [...prev, ...newHearts]);
-    setTimeout(() => {
-      setHearts((prev) =>
-        prev.filter((h) => !newHearts.find((nh) => nh.id === h.id))
-      );
-    }, 1000);
-  };
-
-  const orbitRadius = "clamp(150px, 30vw, 250px)";
-  const orbitRadiusMobile = "clamp(120px, 40vw, 180px)";
-
 
   return (
     <>
       <div className="mt-16 text-center">
         <Button
           onClick={handleButtonClick}
-          onMouseEnter={handleButtonHover}
           className="valentines-glow-button relative rounded-full px-8 py-6 text-xl font-bold text-white transition-transform duration-300"
         >
-          Open Valentine Week 💖
-          <div className="floating-hearts-container">
-            {hearts.map((heart) => (
-              <FloatingHeart key={heart.id} style={heart.style} />
-            ))}
-          </div>
+          Open Valentine Week
         </Button>
       </div>
 
