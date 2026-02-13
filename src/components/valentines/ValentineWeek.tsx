@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -153,10 +153,95 @@ const LoveLetterModal = ({
 
 export const ValentineWeek = () => {
   const [isWeekOpen, setWeekOpen] = useState(false);
-  const [hearts, setHearts] = useState<
-    { id: number; style: React.CSSProperties }[]
-  >([]);
+  const [hearts, setHearts] = useState<{ id: number; style: React.CSSProperties }[]>([]);
   const [selectedDay, setSelectedDay] = useState<{ day: string; emoji: string } | null>(null);
+
+  const [rotation, setRotation] = useState(0);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const velocityRef = useRef(0);
+  const isDraggingRef = useRef(false);
+  const startAngleRef = useRef(0);
+  const startRotationRef = useRef(0);
+  const lastAngleRef = useRef(0);
+  const lastTimeRef = useRef(0);
+  const animationFrameRef = useRef<number>();
+
+  const getAngle = useCallback((x: number, y: number) => {
+    if (!containerRef.current) return 0;
+    const rect = containerRef.current.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+    return Math.atan2(y - centerY, x - centerX) * (180 / Math.PI);
+  }, []);
+
+  const inertia = useCallback(() => {
+    if (Math.abs(velocityRef.current) < 0.05) {
+      velocityRef.current = 0;
+      return;
+    }
+
+    setRotation((prev) => prev + velocityRef.current);
+    velocityRef.current *= 0.95; // Damping factor
+
+    animationFrameRef.current = requestAnimationFrame(inertia);
+  }, []);
+
+  const handleDragEnd = useCallback(() => {
+    isDraggingRef.current = false;
+    window.removeEventListener('mousemove', handleDragMove);
+    window.removeEventListener('touchmove', handleDragMove);
+    window.removeEventListener('mouseup', handleDragEnd);
+    window.removeEventListener('touchend', handleDragEnd);
+
+    if (Math.abs(velocityRef.current) > 0.1) {
+      animationFrameRef.current = requestAnimationFrame(inertia);
+    }
+  }, [inertia]);
+
+  const handleDragMove = useCallback((e: MouseEvent | TouchEvent) => {
+    if (!isDraggingRef.current) return;
+    e.preventDefault();
+    
+    const clientX = 'touches' in e ? e.touches[0].clientX : e.clientX;
+    const clientY = 'touches' in e ? e.touches[0].clientY : e.clientY;
+
+    const currentAngle = getAngle(clientX, clientY);
+    let angleDiff = currentAngle - startAngleRef.current;
+
+    const now = Date.now();
+    const dt = now - lastTimeRef.current;
+    if (dt > 10) { // Only update velocity if enough time has passed
+        let angularChange = currentAngle - lastAngleRef.current;
+        if (angularChange > 180) angularChange -= 360;
+        if (angularChange < -180) angularChange += 360;
+        
+        velocityRef.current = (0.2 * angularChange) + (0.8 * velocityRef.current); // Smoothed velocity
+        lastTimeRef.current = now;
+        lastAngleRef.current = currentAngle;
+    }
+    
+    setRotation(startRotationRef.current + angleDiff);
+  }, [getAngle]);
+
+  const handleDragStart = useCallback((e: React.MouseEvent | React.TouchEvent) => {
+    if (animationFrameRef.current) cancelAnimationFrame(animationFrameRef.current);
+    
+    isDraggingRef.current = true;
+    const clientX = 'touches' in e.nativeEvent ? e.nativeEvent.touches[0].clientX : e.nativeEvent.clientX;
+    const clientY = 'touches' in e.nativeEvent ? e.nativeEvent.touches[0].clientY : e.nativeEvent.clientY;
+    
+    startAngleRef.current = getAngle(clientX, clientY);
+    startRotationRef.current = rotation;
+    velocityRef.current = 0;
+    lastTimeRef.current = Date.now();
+    lastAngleRef.current = startAngleRef.current;
+    
+    window.addEventListener('mousemove', handleDragMove);
+    window.addEventListener('touchmove', handleDragMove, { passive: false });
+    window.addEventListener('mouseup', handleDragEnd);
+    window.addEventListener('touchend', handleDragEnd);
+  }, [getAngle, rotation, handleDragMove, handleDragEnd]);
+
 
   const handleButtonClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     setWeekOpen(true);
@@ -179,8 +264,8 @@ export const ValentineWeek = () => {
     }, 1000);
   };
 
-  const orbitRadius = "clamp(120px, 30vw, 250px)";
-  const orbitRadiusMobile = "clamp(100px, 40vw, 180px)";
+  const orbitRadius = "clamp(150px, 30vw, 250px)";
+  const orbitRadiusMobile = "clamp(120px, 40vw, 180px)";
 
 
   return (
@@ -201,9 +286,14 @@ export const ValentineWeek = () => {
       </div>
 
       <Dialog open={isWeekOpen} onOpenChange={setWeekOpen}>
-        <DialogContent className="glassmorphism max-w-none w-screen h-screen flex items-center justify-center p-0 border-none bg-background/50 backdrop-blur-md">
+        <DialogContent className="glassmorphism max-w-none w-screen h-screen flex items-center justify-center p-0 border-none bg-background/50 backdrop-blur-md cursor-grab active:cursor-grabbing">
             <DialogTitle className="sr-only">Valentine Week</DialogTitle>
-            <div className="orbit-container">
+            <div 
+                ref={containerRef}
+                className="orbit-container"
+                onMouseDown={handleDragStart}
+                onTouchStart={handleDragStart}
+            >
                 <div 
                     className="orbit-path hidden md:block" 
                     style={{ 
@@ -220,9 +310,11 @@ export const ValentineWeek = () => {
                 />
                 
                 {valentineDays.map(({ day, emoji, angle }) => {
+                    const totalRotation = angle + rotation;
                     const positionStyle: React.CSSProperties = {
                         position: 'absolute',
-                        transform: `rotate(${angle}deg) translate(var(--radius)) rotate(-${angle}deg)`,
+                        transform: `rotate(${totalRotation}deg) translate(var(--radius)) rotate(-${totalRotation}deg)`,
+                        transition: isDraggingRef.current ? 'none' : 'transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275)'
                     };
 
                     return (
@@ -230,23 +322,23 @@ export const ValentineWeek = () => {
                             <div className="md:hidden" style={{'--radius': orbitRadiusMobile, ...positionStyle} as React.CSSProperties}>
                                 <Button
                                   onClick={() => setSelectedDay({ day, emoji })}
-                                  className="group w-20 h-20 rounded-full flex flex-col items-center justify-center p-2 transition-all duration-300 transform hover:scale-110"
+                                  className="group w-24 h-24 rounded-full flex flex-col items-center justify-center p-1 transition-all duration-300 transform hover:scale-110 shadow-lg shadow-primary/30 hover:shadow-primary/50"
                                   style={{ background: 'radial-gradient(circle, hsla(var(--primary-hsl)/0.7), hsla(var(--accent-hsl)/0.7))'}}
                                 >
                                       <div className="absolute inset-0 rounded-full border-2 border-transparent group-hover:border-primary group-hover:animate-[cosmic-pulse_2s_infinite]"></div>
-                                      <span className="text-3xl">{emoji}</span>
-                                      <span className="text-xs text-white">{day}</span>
+                                      <span className="text-3xl drop-shadow-lg">{emoji}</span>
+                                      <span className="text-[10px] text-white font-bold mt-1 tracking-tight text-center">{day}</span>
                                 </Button>
                             </div>
                             <div className="hidden md:block" style={{'--radius': orbitRadius, ...positionStyle} as React.CSSProperties}>
                                  <Button
                                   onClick={() => setSelectedDay({ day, emoji })}
-                                  className="group w-28 h-28 rounded-full flex flex-col items-center justify-center p-2 transition-all duration-300 transform hover:scale-110"
+                                  className="group w-32 h-32 rounded-full flex flex-col items-center justify-center p-2 transition-all duration-300 transform hover:scale-110 shadow-lg shadow-primary/30 hover:shadow-primary/50"
                                   style={{ background: 'radial-gradient(circle, hsla(var(--primary-hsl)/0.7), hsla(var(--accent-hsl)/0.7))'}}
                                 >
                                       <div className="absolute inset-0 rounded-full border-2 border-transparent group-hover:border-primary group-hover:animate-[cosmic-pulse_2s_infinite]"></div>
-                                      <span className="text-5xl">{emoji}</span>
-                                      <span className="text-sm text-white mt-1">{day}</span>
+                                      <span className="text-5xl drop-shadow-lg">{emoji}</span>
+                                      <span className="text-sm text-white font-bold mt-2">{day}</span>
                                 </Button>
                             </div>
                         </div>
